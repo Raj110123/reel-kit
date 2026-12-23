@@ -15,9 +15,12 @@ def fill(out, segs):
         for i in range(frames):
             n += 1; k = min(have, int((a + (b - a) * i / frames) * 60) + 1); os.link(f'clips/raw/{name}/{k:04d}.jpg', f'clips/{out}/{n:04d}.jpg')
     print(out, n)
-fill('bg', [('cow',2.83,3.71,60), ('store',1.2,3.7,75), ('hand',0,.683,41), ('note',0,.32,19), ('note',.75,1.65,60),
-            ('note',2.65,4.0,90), ('note',1.65,2.65,75), ('store',9.6,10.6,60), ('cow',0,.45,28), ('cow',2.35,2.83,32)])
-fill('video', [('store',4.9,6.9,60), ('store',1,1.01,285), ('store',15.5,17.1,75), ('store',1,1.01,120)])
+fill('bg', [('cow',2.83,3.71,60), ('store',1.2,3.7,54), ('note',.75,1.35,36), ('hand',0,.683,36), ('note',2.9,3.55,39),
+            ('store',9.6,10.6,45), ('cow',0,.37,21), ('cow',2.43,2.83,24)])
+fill('video', [('store',4.9,6.9,60), ('store',1,1.01,255)])
+# Razorpay box only (phone and address are above it), and the Shiprocket address bar + logo
+for t, k, crop, o in [(22, '*50_1.mp4', '921:430:0:660', 'pay'), (8.1, '*50_1.mov', '921:388:0:112', 'ship')]:
+    sp.run(['ffmpeg','-v','error','-y','-ss',str(t),'-i',f(k),'-frames:v','1','-vf',f'scale=921:-2,crop={crop}',f'clips/{o}.png'], check=True)
 # tracking page: map blurred (it shows my area); the crop in scene.js stops above the tracking ID
 sp.run(['ffmpeg','-v','error','-y','-ss','13.5','-i',f('*50_1.mov'),'-frames:v','1','-filter_complex',
   'scale=921:-2,split[a][b];[b]crop=694:546:110:563,boxblur=22:3[m];[a][m]overlay=110:563,crop=921:1000:0:326','clips/track.png'], check=True)

@@ -3,7 +3,7 @@ const W = 1080, H = 1920;
 const cv = document.getElementById('c'), g = cv.getContext('2d');
 const cl = x => Math.min(1, Math.max(0, x)), p = (t, s, d) => cl((t - s) / d);
 let bgImg = null, vidImg = null; const IM = {};
-async function ready() { for (const k of ['track']) { const i = new Image; i.src = `clips/${k}.png`; await i.decode(); IM[k] = i; } }
+async function ready() { for (const k of ['track', 'pay', 'ship']) { const i = new Image; i.src = `clips/${k}.png`; await i.decode(); IM[k] = i; } }
 const FONT = z => `600 ${z}px "Inter", "Noto Color Emoji"`;
 
 // one white label per line, like Instagram's own text tool
@@ -31,19 +31,19 @@ function line(x1, x2, y, k, col = '#FF3B30') { if (k <= 0) return; g.strokeStyle
 const GR = '#34C759';
 const TEXT = [ // start, end, lines (2 at most)
   [0, 2, ['No project idea?', 'Ask a local shop 👀']],
-  [2, 4.5, ['This is a real store.', 'Not a tutorial project.']],
-  [4.5, 6.5, ['1. List 5 small shops', 'you already know.']],
-  [6.5, 8.5, ['2. Find one problem', 'they deal with daily.']],
-  [8.5, 11.5, ['Like customers asking', '"where\'s my order?"']],
-  [11.5, 14, ['3. Build one small fix.', 'Show them a demo.']],
-  [14, 16, ["Now it's a real project", 'with a real user.']],
-  [16, 18, ['Message to send them', 'is in the caption 👇']],
+  [2, 3.8, ['This is a real store.', 'Not a tutorial project.']],
+  [3.8, 5, ['Razorpay payments']],
+  [5, 6.2, ['Shiprocket integration']],
+  [6.2, 7.5, ['Package tracking']],
+  [7.5, 9, ['Build apps like this', 'for shops around you']],
+  [9, 10.5, ['using Claude + Shopify 👇']],
 ];
 function draw(t) {
   t += 1e-4; const on = (a, b) => t >= a && t < b; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1;
-  g.filter = on(2, 4.5) || on(14, 16) ? 'none' : 'brightness(.93) contrast(1.03)'; g.drawImage(bgImg, 0, 0, W, H); g.filter = 'none';
+  g.filter = on(2, 3.8) || on(7.5, 9) ? 'none' : 'brightness(.93) contrast(1.03)'; g.drawImage(bgImg, 0, 0, W, H); g.filter = 'none';
   if (on(0, 2)) sticker(vidImg, 100, 1036, 700, -1, () => {}, 880);
-  if (on(8.5, 11.5)) sticker(IM.track, 0, 1000, 700, 1, () => loop(222, 114, 180, 44, p(t, 9.3, .4), 1, GR), 900);
-  if (on(11.5, 14)) sticker(vidImg, 352, 1345, 720, -1, () => loop(180, 1232, 160, 78, p(t, 12.4, .4), 1, GR), 880);
+  if (on(3.8, 5)) sticker(IM.pay, 0, 430, 760, -1, () => loop(290, 206, 262, 58, p(t, 4.05, .3), 1, GR), 980);
+  if (on(5, 6.2)) sticker(IM.ship, 0, 388, 760, 1, () => loop(461, 66, 170, 40, p(t, 5.25, .3), 1, GR), 980);
+  if (on(6.2, 7.5)) sticker(IM.track, 0, 1000, 640, -1, () => loop(222, 114, 180, 44, p(t, 6.45, .3), 1, GR), 900);
   const c = TEXT.find(c => t >= c[0] && t < c[1]); if (c) label(c[2], 330);
 }
