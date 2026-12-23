@@ -18,6 +18,8 @@ def fill(out, segs):
         for i in range(frames):
             n += 1; k = min(have, int((a + (b - a) * i / frames) * 60) + 1); os.link(f'clips/raw/{name}/{k:04d}.jpg', f'clips/{out}/{n:04d}.jpg')
     print(out, n)
-fill('bg', [('git',2.5,3,15), ('note',1.25,1.5,15), ('store',5.2,5.7,15), ('insta',4.4,4.9,15),
-            ('note',1.55,2.35,48), ('cow',2.9,3.7,48), ('hand',0,.683,48), ('insta',4.0,4.9,48), ('cow',0,.45,27), ('cow',2.5,2.85,21)])
-fill('video', [('git',2.5,2.51,108), ('git',2.5,3.7,48), ('store',2,3.6,48), ('store',1,1.01,96)])
+fill('bg', [('note',1.25,2.3,75), ('note',2.6,3.6,60), ('cow',2.9,3.7,48), ('hand',0,.683,48), ('insta',4.0,4.9,48), ('cow',0,.45,27), ('cow',2.5,2.85,21)])
+fill('video', [('git',2.5,2.51,135), ('git',2.5,3.7,48), ('store',2,3.6,48), ('store',1,1.01,96)])
+# stills: LeetCode card, and the two lower parts of the split screen
+for src, vf, o in [(f('df8f4054'), 'crop=1224:648:48:178', 'leet'), ('clips/raw/git/0151.jpg', 'null', 'gitstill'), ('clips/raw/store/0061.jpg', 'null', 'storestill')]:
+    sp.run(['ffmpeg','-v','error','-y','-i',src,'-vf',vf,'-frames:v','1',f'clips/{o}.png'], check=True)

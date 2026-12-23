@@ -3,7 +3,7 @@ const W = 1080, H = 1920;
 const cv = document.getElementById('c'), g = cv.getContext('2d');
 const cl = x => Math.min(1, Math.max(0, x)), p = (t, s, d) => cl((t - s) / d);
 let bgImg = null, vidImg = null; const IM = {};
-async function ready() { for (const k of []) { const i = new Image; i.src = `clips/${k}.png`; await i.decode(); IM[k] = i; } }
+async function ready() { for (const k of ['leet', 'gitstill', 'storestill']) { const i = new Image; i.src = `clips/${k}.png`; await i.decode(); IM[k] = i; } }
 const FONT = z => `600 ${z}px "Inter", "Noto Color Emoji"`;
 
 // one white label per line, like Instagram's own text tool
@@ -30,17 +30,23 @@ function sticker(im, y0, y1, y, rot, fn, w = 880) {
 function line(x1, x2, y, k, col = '#FF3B30') { if (k <= 0) return; g.strokeStyle = col; g.lineWidth = 8; g.lineCap = g.lineJoin = 'round'; g.beginPath(); for (let j = 0; j <= 30 * k; j++) { const a = x1 + (x2 - x1) * j / 30, b = y + 3 * Math.sin(j * .4 + x2) - j * .12; j ? g.lineTo(a, b) : g.moveTo(a, b); } g.stroke(); }
 const GR = '#34C759';
 const TEXT = [ // start, end, lines (2 at most)
-  [0, 2, ['Placements or projects?', 'I do both in one day 👀']],
-  [2, 3.6, ['DSA first']],
-  [3.6, 5.2, ['Agentic AI course', 'in between']],
-  [5.2, 6.8, ['Then my store project']],
-  [6.8, 8.4, ['6 PM: create content']],
-  [8.4, 10, ['How do you split', 'your day? 👇']],
+  [0, 2.5, ['Placements or projects?', 'I do both in one day 👀']],
+  [2.5, 4.5, ['DSA first']],
+  [4.5, 6.1, ['Agentic AI course', 'in between']],
+  [6.1, 7.7, ['Then my store project']],
+  [7.7, 9.3, ['6 PM: create content']],
+  [9.3, 10.9, ['How do you split', 'your day? 👇']],
 ];
 function draw(t) {
   t += 1e-4; const on = (a, b) => t >= a && t < b; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1;
-  g.filter = on(0, .5) || on(1, 2) || on(6.8, 8.4) ? 'none' : 'brightness(.93) contrast(1.03)'; g.drawImage(bgImg, 0, 0, W, H); g.filter = 'none';
-  if (on(3.6, 5.2)) sticker(vidImg, 80, 1080, 700, 1, () => {}, 900);
-  if (on(5.2, 6.8)) sticker(vidImg, 100, 1100, 680, -1, () => {}, 900);
+  g.filter = on(7.7, 9.3) ? 'none' : 'brightness(.93) contrast(1.03)'; g.drawImage(bgImg, 0, 0, W, H); g.filter = 'none';
+  if (on(0, 2.5)) { // calm 3-way split: DSA on top, AI course, store
+    sticker(IM.leet, 0, 324, 530, -1, () => {}, 880);
+    g.drawImage(IM.gitstill, 0, 350, W, 500, 0, 920, W, 500); g.drawImage(IM.storestill, 0, 280, W, 500, 0, 1420, W, 500);
+    g.fillStyle = '#fff'; g.fillRect(0, 914, W, 10); g.fillRect(0, 1415, W, 10);
+  }
+  if (on(2.5, 4.5)) sticker(IM.leet, 0, 487, 700, -1, () => loop(124, 150, 72, 40, p(t, 3, .4), 1, GR), 960);
+  if (on(4.5, 6.1)) sticker(vidImg, 80, 1080, 700, 1, () => {}, 900);
+  if (on(6.1, 7.7)) sticker(vidImg, 100, 1100, 680, -1, () => {}, 900);
   const c = TEXT.find(c => t >= c[0] && t < c[1]); if (c) label(c[2], 330);
 }
