@@ -3,7 +3,7 @@ const W = 1080, H = 1920;
 const cv = document.getElementById('c'), g = cv.getContext('2d');
 const cl = x => Math.min(1, Math.max(0, x)), p = (t, s, d) => cl((t - s) / d);
 let bgImg = null, vidImg = null; const IM = {};
-async function ready() { for (const k of ['page', 'links']) { const i = new Image; i.src = `clips/${k}.png`; await i.decode(); IM[k] = i; } }
+async function ready() { for (const k of ['page', 'strong', 'weak', 'course', 'sheet', 'leet']) { const i = new Image; i.src = `clips/${k}.png`; await i.decode(); IM[k] = i; } }
 const FONT = z => `600 ${z}px "Inter", "Noto Color Emoji"`;
 
 // one white label per line, like Instagram's own text tool
@@ -38,18 +38,23 @@ function big(txt, b, y) {
 }
 function hook(a, txt, b, y = 300) { label([a], y); big(txt, b, y + 94); }
 const TEXT = [ // start, end, lines (2 at most)
-  [2, 4.6, ['Worked on my hiring agent.', 'Set up a few LangGraph agents']],
-  [4.6, 7.2, ['Connected it to', 'LeetCode and GitHub']],
-  [7.2, 9.4, ['Automated the content', 'setup for my reels']],
-  [9.4, 12, ['Learned how to', 'learn with Claude']],
+  [2.2, 3.8, ['Only 254 questions solved.', "That's not enough 💀"]],
+  [3.8, 5.4, ["Striver's 180 sheet?", 'Only 58% done']],
+  [5.4, 7.8, ['So I learned agentic AI', 'from this playlist']],
+  [7.8, 10, ['and built this 👀', 'It checks LeetCode + GitHub']],
+  [10, 12, ['It found my strengths...']],
+  [12, 15.4, ['...then my own AI', 'roasted me 💀']],
 ];
 function draw(t) {
   t += 1e-4; const on = (a, b) => t >= a && t < b; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1;
   g.drawImage(bgImg, 0, 0, W, H);
-  if (on(0, 2)) { label(['A day in my life'], 300); big('Day 19', 'of getting an MNC offer', 394); }
-  if (on(2, 4.6)) sticker(IM.page, 0, 384, 760, 1, () => {}, 940);
-  if (on(4.6, 7.2)) sticker(IM.links, 0, 256, 800, -1, () => { line(72, 230, 71, p(t, 5.3, .3), GR); line(75, 570, 238, p(t, 5.8, .4), GR); }, 960);
-  if (on(7.2, 9.4)) sticker(vidImg, 0, 1090, 640, 1, () => {}, 780);
-  if (t >= 10.5) big('Follow for Day 20', 'What did you do today? 👇', 1250);
+  if (on(0, 2.2)) { label(['Day 19'], 300); big('2026 graduate', 'No offer yet', 394); }
+  if (on(2.2, 5.4)) sticker(IM.leet, 0, 188, 620, -1, () => { loop(120, 128, 64, 38, p(t, 2.7, .3), 1, RD); loop(520, 128, 38, 38, p(t, 3.1, .3), 2, RD); }, 960);
+  if (on(3.8, 5.4)) sticker(IM.sheet, 1140, 1372, 890, 1, () => loop(103, 1285, 74, 40, p(t, 4.3, .35), 1, RD), 960);
+  if (on(5.4, 7.8)) sticker(IM.course, 245, 1045, 640, -1, () => line(385, 590, 988, p(t, 6.4, .35), GR), 920);
+  if (on(7.8, 10)) sticker(IM.page, 0, 384, 760, 1, () => line(112, 665, 318, p(t, 8.7, .4), GR), 940);
+  if (on(10, 12)) sticker(IM.strong, 0, 568, 720, -1, () => line(36, 870, 222, p(t, 10.6, .4), GR), 940);
+  if (t >= 12) sticker(IM.weak, 0, 547, 620, 1, () => loop(292, 247, 284, 41, p(t, 12.7, .45), 1, RD), 940);
+  if (t >= 13.5) big('Comment "AGENT"', "I'll send the playlist 👇", 1270);
   const c = TEXT.find(c => t >= c[0] && t < c[1]); if (c) label(c[2], 330);
 }
