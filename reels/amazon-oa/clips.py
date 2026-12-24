@@ -1,8 +1,10 @@
 # python3 clips.py <uploads folder>   builds clips/bg (one frame per video frame) and the email sticker
 import glob, os, shutil, subprocess as sp, sys
 U = sys.argv[1]; f = lambda k: sorted(glob.glob(f'{U}/*{k}*'))[0]
+# first 0.2 s of the typing clip shows my name on the laptop: cover the screen with the same clip's screen at 0.5 s
+HIDE = "split[a][b];[b]trim=0.5:0.54,setpts=0,crop=364:320:0:352[p];[a][p]overlay=0:352:enable='lt(t,0.2)':eof_action=repeat,"
 shutil.rmtree('clips', ignore_errors=True); os.makedirs('clips/bg'); os.makedirs('clips/raw')
-sp.run(['ffmpeg','-v','error','-y','-ss','21','-i',f('IMG_8906'),'-vf','fps=30,scale=1080:1920:flags=lanczos','-t','3.2','-q:v','2','clips/raw/%04d.jpg'], check=True)
+sp.run(['ffmpeg','-v','error','-y','-ss','21','-i',f('IMG_8906'),'-vf','fps=30,'+HIDE+'scale=1080:1920:flags=lanczos','-t','3.2','-q:v','2','clips/raw/%04d.jpg'], check=True)
 # only the top of the email: the form link below it never reaches the clips folder
 sp.run(['ffmpeg','-v','error','-y','-i',f('72bb33a1'),'-vf','crop=1320:760:0:358','-frames:v','1','clips/mail.png'], check=True)
 n = 1
