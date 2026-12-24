@@ -1,0 +1,23 @@
+# python3 clips.py <uploads folder>   builds clips/<reel>/bg, one frame per video frame
+import glob, os, shutil, subprocess as sp, sys
+U = sys.argv[1]; f = lambda k: sorted(glob.glob(f'{U}/*{k}*'))[0]
+TM = 'zscale=t=linear:npl=170,format=gbrpf32le,zscale=p=bt709,tonemap=mobius:desat=0,zscale=t=bt709:m=bt709:r=pc,format=yuvj420p,eq=saturation=.6'
+shutil.rmtree('clips', ignore_errors=True); ps = []
+SRC = { # name: file, filter, start, seconds. desk skips my face (0-1, 16-21 s) and the chat list (after 24.6 s)
+  'desk': ('IMG_8906','scale=1080:1920:flags=lanczos',1,14.8), 'type': ('IMG_8906','scale=1080:1920:flags=lanczos',21,3.2), 'note': ('IMG_8870',TM+',scale=1080:1920',0,3.8)}
+for n,(k,vf,a,d) in SRC.items():
+    os.makedirs(f'clips/raw/{n}'); ps.append(sp.Popen(['ffmpeg','-v','error','-y','-ss',str(a),'-i',f(k),'-t',str(d),'-vf','fps=60,'+vf,'-q:v','2',f'clips/raw/{n}/%04d.jpg']))
+assert not any([p.wait() for p in ps])
+T1, T2, T3 = (.05,.47), (1.3,1.5), (2.6,3.03)  # typing bursts, slowed down
+ty = lambda n, *b: [('type',*x, n//len(b) + (i < n % len(b))) for i, x in enumerate(b)]
+D = lambda a, k: [('desk', a-1, a-1+k/30, k)]
+N = lambda a, b, k: [('note', a, b, k)]
+R = { # background shots, in frames
+  'look-at-n': ty(60,T1,T3) + D(3,60) + N(2.6,3.5,60) + D(8,75) + ty(75,T3,T2,T1),
+  'patterns': ty(60,T3,T1) + D(5,60) + N(2.6,3.5,60) + N(1.2,1.8,60) + D(12.3,60) + ty(75,T1,T2,T3),
+  'before-submit': ty(60,T1,T3) + N(1.25,2.1,60) + D(8,60) + D(12.3,60) + ty(75,T3,T2,T1)}
+for r, segs in R.items():
+    os.makedirs(f'clips/{r}/bg'); n = 0
+    for s, a, b, k in segs:
+        for i in range(k): n += 1; os.link(f'clips/raw/{s}/{int((a+(b-a)*i/k)*60)+1:04d}.jpg', f'clips/{r}/bg/{n:04d}.jpg')
+    print(r, n)
