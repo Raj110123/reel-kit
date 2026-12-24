@@ -3,7 +3,7 @@ const W = 1080, H = 1920;
 const cv = document.getElementById('c'), g = cv.getContext('2d');
 const cl = x => Math.min(1, Math.max(0, x)), p = (t, s, d) => cl((t - s) / d);
 let bgImg = null, vidImg = null; const IM = {};
-async function ready() { for (const k of ['solved', 'page', 'strong', 'weak']) { const i = new Image; i.src = `clips/${k}.png`; await i.decode(); IM[k] = i; } }
+async function ready() { for (const k of ['page', 'links']) { const i = new Image; i.src = `clips/${k}.png`; await i.decode(); IM[k] = i; } }
 const FONT = z => `600 ${z}px "Inter", "Noto Color Emoji"`;
 
 // one white label per line, like Instagram's own text tool
@@ -30,21 +30,26 @@ function sticker(im, y0, y1, y, rot, fn, w = 880) {
 function line(x1, x2, y, k, col = '#FF3B30') { if (k <= 0) return; g.strokeStyle = col; g.lineWidth = 8; g.lineCap = g.lineJoin = 'round'; g.beginPath(); for (let j = 0; j <= 30 * k; j++) { const a = x1 + (x2 - x1) * j / 30, b = y + 3 * Math.sin(j * .4 + x2) - j * .12; j ? g.lineTo(a, b) : g.moveTo(a, b); } g.stroke(); }
 const GR = '#34C759';
 const RD = '#FF3B30';
+// big yellow label with a white label under it
+function big(txt, b, y) {
+  g.font = '800 80px "Outfit"'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; const w = g.measureText(txt).width + 56;
+  g.fillStyle = '#FFD60A'; g.beginPath(); g.roundRect(W / 2 - w / 2, y, w, 116, 20); g.fill();
+  g.fillStyle = '#111'; g.fillText(txt, W / 2, y + 86); label([b], y + 128);
+}
+function hook(a, txt, b, y = 300) { label([a], y); big(txt, b, y + 94); }
 const TEXT = [ // start, end, lines (2 at most)
-  [0, 2, ['Day 19 of trying', 'to get an MNC offer']],
-  [2, 3.8, ['DSA first.', '254 solved so far.']],
-  [3.8, 5.8, ['Then my own project:', 'it checks you before interviews']],
-  [5.8, 7.4, ['It shows your strengths']],
-  [7.4, 9.4, ['and your weak spots.', 'Mine: Trie and Graphs 💀']],
-  [9.4, 10.6, ['Then a bit of editing']],
-  [10.6, 12, ['Follow for Day 20']],
+  [2, 4.6, ['Worked on my hiring agent.', 'Set up a few LangGraph agents']],
+  [4.6, 7.2, ['Connected it to', 'LeetCode and GitHub']],
+  [7.2, 9.4, ['Automated the content', 'setup for my reels']],
+  [9.4, 12, ['Learned how to', 'learn with Claude']],
 ];
 function draw(t) {
   t += 1e-4; const on = (a, b) => t >= a && t < b; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1;
   g.drawImage(bgImg, 0, 0, W, H);
-  if (on(2, 3.8)) sticker(IM.solved, 0, 222, 820, -1, () => loop(86, 109, 76, 46, p(t, 2.4, .35), 1, GR), 960);
-  if (on(3.8, 5.8)) sticker(IM.page, 0, 384, 760, 1, () => line(112, 665, 318, p(t, 4.6, .4), GR), 940);
-  if (on(5.8, 7.4)) sticker(IM.strong, 0, 568, 740, -1, () => line(36, 870, 222, p(t, 6.2, .4), GR), 940);
-  if (on(7.4, 9.4)) sticker(IM.weak, 0, 557, 740, 1, () => loop(292, 247, 284, 41, p(t, 8.1, .45), 1, RD), 940);
+  if (on(0, 2)) { label(['A day in my life'], 300); big('Day 19', 'of getting an MNC offer', 394); }
+  if (on(2, 4.6)) sticker(IM.page, 0, 384, 760, 1, () => {}, 940);
+  if (on(4.6, 7.2)) sticker(IM.links, 0, 256, 800, -1, () => { line(72, 230, 71, p(t, 5.3, .3), GR); line(75, 570, 238, p(t, 5.8, .4), GR); }, 960);
+  if (on(7.2, 9.4)) sticker(vidImg, 0, 1090, 640, 1, () => {}, 780);
+  if (t >= 10.5) big('Follow for Day 20', 'What did you do today? 👇', 1250);
   const c = TEXT.find(c => t >= c[0] && t < c[1]); if (c) label(c[2], 330);
 }
