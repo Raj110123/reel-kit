@@ -38,21 +38,21 @@ function big(txt, b, y) {
 }
 function hook(a, txt, b, y = 300) { label([a], y); big(txt, b, y + 94); }
 const TEXT = [ // start, end, lines (2 at most), y
-  [1, 3, ['Only 254 questions solved.', "That's not enough 💀"], 330],
-  [3, 5, ["Striver's 180 sheet?", 'Only 58% done'], 330],
-  [5, 7.2, ['So I learned agentic AI', 'from this playlist'], 230],
-  [7.2, 9.4, ['and built this 👀', 'It checks LeetCode + GitHub'], 330],
-  [9.4, 11.4, ['It found my strengths'], 330],
+  [1, 3.5, ['Only 254 questions solved.', "That's not enough 💀"], 330],
+  [3.5, 6, ["Striver's 180 sheet?", 'Only 58% done'], 330],
+  [6, 8.2, ['So I learned agentic AI', 'from this playlist'], 230],
+  [8.2, 10.7, ['and built this 👀', 'It checks LeetCode + GitHub'], 330],
+  [10.7, 12.7, ['It found my strengths'], 330],
 ];
 function draw(t) {
   t += 1e-4; const on = (a, b) => t >= a && t < b; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1;
   g.drawImage(bgImg, 0, 0, W, H);
   if (on(0, 1)) { label(['Day 19'], 300); big('2026 graduate', 'No offer yet', 394); }
-  if (on(1, 5)) sticker(IM.leet, 0, 188, 620, -1, () => { loop(120, 128, 64, 38, p(t, 1.5, .3), 1, RD); loop(520, 128, 38, 38, p(t, 2, .3), 2, RD); }, 960);
-  if (on(3, 5)) sticker(IM.sheet, 1140, 1372, 890, 1, () => loop(103, 1285, 74, 40, p(t, 3.6, .35), 1, RD), 960);
-  if (on(5, 7.2)) sticker(IM.course, 245, 1045, 440, -1, () => line(385, 590, 988, p(t, 5.3, .3), GR), 880);
-  if (on(5.6, 7.2)) big('Comment "AGENT"', "I'll send the playlist 👇", 1260);
-  if (on(7.2, 9.4)) sticker(IM.page, 0, 384, 760, 1, () => line(112, 665, 318, p(t, 8.1, .4), GR), 940);
-  if (on(9.4, 11.4)) sticker(IM.strong, 0, 568, 720, -1, () => line(36, 870, 222, p(t, 10, .4), GR), 940);
+  if (on(1, 6)) sticker(IM.leet, 0, 188, 620, -1, () => { loop(120, 128, 64, 38, p(t, 1.5, .3), 1, RD); loop(520, 128, 38, 38, p(t, 2, .3), 2, RD); }, 960);
+  if (on(3.5, 6)) sticker(IM.sheet, 1140, 1372, 890, 1, () => loop(103, 1285, 74, 40, p(t, 4.2, .35), 1, RD), 960);
+  if (on(6, 8.2)) sticker(IM.course, 245, 1045, 440, -1, () => line(385, 590, 988, p(t, 6.3, .3), GR), 880);
+  if (on(6.6, 8.2)) big('Comment "AGENT"', "I'll send the playlist 👇", 1260);
+  if (on(8.2, 10.7)) sticker(IM.page, 0, 384, 760, 1, () => line(112, 665, 318, p(t, 9.2, .4), GR), 940);
+  if (on(10.7, 12.7)) sticker(IM.strong, 0, 568, 720, -1, () => line(36, 870, 222, p(t, 11.3, .4), GR), 940);
   const c = TEXT.find(c => t >= c[0] && t < c[1]); if (c) label(c[2], c[3]);
 }

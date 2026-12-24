@@ -6,7 +6,7 @@ shutil.rmtree('clips', ignore_errors=True); os.makedirs('clips/bg'); os.makedirs
 ps = []; run = lambda *a: ps.append(sp.Popen(['ffmpeg','-v','error','-y',*a]))
 # desk clip. Skips 0-1 s and 16-21 s (side of my face) and everything after 24.6 s (chat list on screen). None = typing or notebook, filled in below
 n = 1
-for a, k in [(None, 30), (3, 120), (None, 66), (8, 66), (12.3, 60)]:
+for a, k in [(None, 30), (3, 150), (None, 66), (8, 75), (12.3, 60)]:
     if a is not None: run('-ss',str(a),'-i',f('IMG_8906'),'-vf','fps=30,scale=1080:1920:flags=lanczos','-frames:v',str(k),'-start_number',str(n),'-q:v','2','clips/bg/%04d.jpg')
     n += k
 run('-ss','21','-i',f('IMG_8906'),'-vf','fps=30,scale=1080:1920:flags=lanczos','-t','3.2','-q:v','2','clips/raw/t%04d.jpg')
@@ -18,5 +18,5 @@ assert not any([p.wait() for p in ps])
 def fill(n, kind, r, bursts):  # (start s, end s, frames), slowed down
     for a, b, k in bursts:
         for i in range(k): os.link(f'clips/raw/{kind}{int((a + (b - a) * i / k) * r) + 1:04d}.jpg', f'clips/bg/{n:04d}.jpg'); n += 1
-fill(1, 't', 30, [(.05,.47,30)]); fill(151, 'n', 60, [(1.25,2.31,66)])
+fill(1, 't', 30, [(.05,.47,30)]); fill(181, 'n', 60, [(1.25,2.31,66)])
 print(len(os.listdir('clips/bg')))
