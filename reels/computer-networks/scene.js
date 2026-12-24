@@ -30,24 +30,25 @@ function sticker(im, y0, y1, y, rot, fn, w = 880) {
 function line(x1, x2, y, k, col = '#FF3B30') { if (k <= 0) return; g.strokeStyle = col; g.lineWidth = 8; g.lineCap = g.lineJoin = 'round'; g.beginPath(); for (let j = 0; j <= 30 * k; j++) { const a = x1 + (x2 - x1) * j / 30, b = y + 3 * Math.sin(j * .4 + x2) - j * .12; j ? g.lineTo(a, b) : g.moveTo(a, b); } g.stroke(); }
 const GR = '#34C759';
 const RD = '#FF3B30';
-// white label, big yellow label, white label
-function hook(a, big, b, y = 300) {
-  label([a], y); g.font = '800 80px "Outfit"'; const w = g.measureText(big).width + 56;
-  g.fillStyle = '#FFD60A'; g.beginPath(); g.roundRect(W / 2 - w / 2, y + 94, w, 116, 20); g.fill();
-  g.fillStyle = '#111'; g.fillText(big, W / 2, y + 180); label([b], y + 222);
+// big yellow label with a white label under it
+function big(txt, b, y) {
+  g.font = '800 80px "Outfit"'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; const w = g.measureText(txt).width + 56;
+  g.fillStyle = '#FFD60A'; g.beginPath(); g.roundRect(W / 2 - w / 2, y, w, 116, 20); g.fill();
+  g.fillStyle = '#111'; g.fillText(txt, W / 2, y + 86); label([b], y + 128);
 }
-const TEXT = [ // start, end, lines (2 at most)
-  [1.7, 3.3, ['Make ChatGPT', 'your interviewer']],
-  [3.3, 4.8, ['I answer.', 'It scores me 💀']],
-  [4.8, 6.6, ['Next test: only my weak topics.', 'No revising everything again']],
+function hook(a, txt, b, y = 300) { label([a], y); big(txt, b, y + 94); }
+const TEXT = [ // start, end, lines (2 at most), y
+  [2, 4.3, ['Make ChatGPT', 'your interviewer'], 330],
+  [4.3, 6.5, ['I answer.', 'It scores me 💀'], 330],
+  [6.5, 9.9, ['Next test: only my weak topics.', 'No revising everything again'], 230],
 ];
 function draw(t) {
   t += 1e-4; const on = (a, b) => t >= a && t < b; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1;
   g.drawImage(bgImg, 0, 0, W, H);
-  if (on(0, 1.7)) hook('My placement hack for', 'Computer Networks', 'Steal my prompt 👇');
-  if (on(1.7, 3.3)) sticker(IM.ask, 992, 1505, 780, -1, () => line(278, 486, 1386, p(t, 2.2, .3), GR), 960);
-  if (on(3.3, 4.8)) sticker(IM.score, 236, 885, 700, 1, () => loop(186, 645, 60, 36, p(t, 3.75, .35), 1, RD), 960);
-  if (on(4.8, 6.6)) sticker(IM.table, 465, 1305, 640, -1, () => { loop(807, 798, 56, 36, p(t, 5.2, .25), 1, RD); loop(807, 706, 56, 36, p(t, 5.45, .25), 2, RD); loop(807, 982, 56, 36, p(t, 5.7, .25), 3, RD); }, 940);
-  if (t >= 6.6) hook('Comment', 'NETWORK', "I'll send the prompt 👇");
-  const c = TEXT.find(c => t >= c[0] && t < c[1]); if (c) label(c[2], 330);
+  if (on(0, 2)) hook('My placement hack for', 'Computer Networks', 'Steal my prompt 👇');
+  if (on(2, 4.3)) sticker(IM.ask, 992, 1505, 780, -1, () => line(278, 486, 1386, p(t, 2.9, .4), GR), 960);
+  if (on(4.3, 6.5)) sticker(IM.score, 236, 885, 700, 1, () => loop(186, 645, 60, 36, p(t, 5, .4), 1, RD), 960);
+  if (t >= 6.5) sticker(IM.table, 465, 1305, 450, -1, () => { loop(807, 706, 56, 36, p(t, 7, .3), 2, RD); loop(807, 798, 56, 36, p(t, 7.3, .3), 1, RD); loop(807, 982, 56, 36, p(t, 7.6, .3), 3, RD); }, 880);
+  if (t >= 7.9) big('Comment "NETWORK"', "I'll send the prompt 👇", 1310);
+  const c = TEXT.find(c => t >= c[0] && t < c[1]); if (c) label(c[2], c[3]);
 }
