@@ -3,7 +3,7 @@ REELS = []
 def R(id, title, scenes, cam, pace, audio, caption, cta): REELS.append(dict(id=id, title=title, scenes=scenes, cam=cam, pace=pace, audio=audio, caption=caption, cta=cta))
 
 R('01-snack-heist', 'The great snack heist', [
- (['Breaking news 🚨', 'A snack got stolen today.'], [('P',10.95,2.0,.02,.1,.8,.6)]),
+ (['Breaking news 🚨', 'A snack got stolen today.'], [('P',11.25,2.0,.02,.08,.8,.55)]),
  (['The suspect.', 'Acting very normal.'], [('P',13.0,1.9)]),
  (['The only witness.', 'Saw everything 👀'], [('P',7.45,2.0,0,0,1,.45)]),
  (['Then the packet', 'started moving.'], [('P',6.4,.8,0,.05,.9),('P',11.6,1.2,0,0,.88)]),
@@ -328,12 +328,12 @@ R('36-quiet-place', 'The quietest spot in the garden', [
 ], 'Wide garden, slow push in to the dog, then back out.', 'The calm one. Longer shots.', 'Birds, soft flute.', "No phone. No rush. Just cool water 🌿\n\nWhere is your quiet place?", 'Share your quiet place')
 
 R('37-five-more-minutes', 'Five more minutes', [
- (['Me when the alarm', 'rings on Monday.'], [('PL',10.0,1.9,0,0,1,.8)]),
+ (['Me when the alarm', 'rings on Monday.'], [('PL',9.7,1.9,0,0,1,.75)]),
  (['"5 more minutes."'], [('PL',3.4,1.0,0,0,.72),('PL',13.0,.8)]),
- (['Alarm number 6.'], [('PL',14.6,1.4)]),
+ (['Alarm number 6.'], [('PL',14.4,1.4,0,0,1,.8)]),
  (['Okay fine. I am up.'], [('PL',7.6,1.8,0,.15,.6)]),
- (['Update: not up.'], [('PL',10.8,.6),('PL',12.0,1.1)]),
- (['Tag someone who has', '9 alarms 😴'], [('PL',10.1,2.0,0,0,1,.7)]),
+ (['Update: not up.'], [('PL',10.4,.7),('PL',11.7,1.0,0,0,1,.75)]),
+ (['Tag someone who has', '9 alarms 😴'], [('PL',9.7,2.0,0,0,1,.7)]),
 ], 'Dog under a pillow, face half hidden.', 'Loops: starts and ends under the pillow.', 'Alarm sound, then sleepy music.', "Alarm 1 to 9: ignored 😴\n\nHow many alarms do you need? Tag the 9 alarm person.", 'Tag the 9 alarms person')
 
 R('38-coding-partner', 'My coding partner', [
