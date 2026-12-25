@@ -3,7 +3,7 @@ const W = 1080, H = 1920;
 const cv = document.getElementById('c'), g = cv.getContext('2d');
 const cl = x => Math.min(1, Math.max(0, x)), p = (t, s, d) => cl((t - s) / d);
 let bgImg = null, vidImg = null; const IM = {};
-async function ready() { for (const k of ['page', 'storestill']) { const i = new Image; i.src = `clips/${k}.png`; await i.decode(); IM[k] = i; } }
+async function ready() { for (const k of ['storestill']) { const i = new Image; i.src = `clips/${k}.png`; await i.decode(); IM[k] = i; } }
 const FONT = z => `600 ${z}px "Inter", "Noto Color Emoji"`;
 
 // one white label per line, like Instagram's own text tool
@@ -29,21 +29,13 @@ function sticker(im, y0, y1, y, rot, fn, w = 880) {
 // quick finger underline, screenshot units
 function line(x1, x2, y, k, col = '#FF3B30') { if (k <= 0) return; g.strokeStyle = col; g.lineWidth = 8; g.lineCap = g.lineJoin = 'round'; g.beginPath(); for (let j = 0; j <= 30 * k; j++) { const a = x1 + (x2 - x1) * j / 30, b = y + 3 * Math.sin(j * .4 + x2) - j * .12; j ? g.lineTo(a, b) : g.moveTo(a, b); } g.stroke(); }
 const GR = '#34C759';
-// finger underline under the first words of a label line (line i of a label at y 330)
-function under(line, words, i, k) {
-  if (k <= 0) return; g.font = FONT(58); const x = W / 2 - g.measureText(line).width / 2, w = g.measureText(words).width, y = 330 + i * 82.4 + 74;
-  g.strokeStyle = GR; g.lineWidth = 8; g.lineCap = 'round'; g.beginPath(); for (let j = 0; j <= 30 * k; j++) { const a = x + w * j / 30, b = y + 2 * Math.sin(j * .4); j ? g.lineTo(a, b) : g.moveTo(a, b); } g.stroke();
-}
 const REELS = {
   // one shot all the way; only the text and the pop-ups change. The store crop leaves out the brand name
   'one-thing': [
+    [1.6, () => label(['One thing that changed', 'my placement preparation 👀'], 330)],
     [2.4, t => {
-      label(['One thing that changed', 'my placement preparation 👀'], 330); under('One thing that changed', 'One thing', 0, p(t, .2, .3));
-      if (t >= .6) sticker(IM.page, 0, 384, 760, -1, () => {}, 940);
-    }],
-    [2.6, t => {
       label(['Please download Claude Code.', 'Build whatever comes to mind.'], 330);
-      if (t >= .5) sticker(IM.storestill, 236, 1210, 700, 1, () => {}, 760);
+      if (t >= .4) sticker(IM.storestill, 236, 1210, 700, 1, () => {}, 760);
     }],
   ],
 };
