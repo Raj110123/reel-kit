@@ -32,7 +32,7 @@ const GR = '#34C759';
 const REELS = {
   // one shot all the way; only the text and the pop-ups change. The store crop leaves out the brand name
   'one-thing': [
-    [1.6, () => label(['One thing that changed', 'my placement preparation 👀'], 330)],
+    [2, () => label(['One thing that changed', 'my placement preparation 👀'], 330)],
     [2.4, t => {
       label(['Please download Claude Code.', 'Build whatever comes to mind.'], 330);
       if (t >= .4) sticker(IM.storestill, 236, 1210, 700, 1, () => {}, 760);
