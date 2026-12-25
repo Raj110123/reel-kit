@@ -37,11 +37,11 @@ function under(line, words, i, k) {
 const REELS = {
   // one shot all the way; only the text and the calendar change
   'study-hours': [
-    [3.2, t => {
-      const l = 'One thing helped me 👀'; label(["I couldn't study for long hours.", l], 330); under(l, 'One thing', 1, p(t, .3, .35));
-      if (t >= .7) sticker(IM.cal, 0, 394, 760, -1, () => loop(460, 354, 54, 31, p(t, 1.5, .4), 1, GR), 960);
+    [2.6, t => {
+      const l = 'One thing helped me 👀'; label(["I couldn't study for long hours.", l], 330); under(l, 'One thing', 1, p(t, .2, .3));
+      if (t >= .5) sticker(IM.cal, 0, 394, 760, -1, () => loop(460, 354, 54, 31, p(t, 1.1, .4), 1, GR), 960);
     }],
-    [2.8, () => label(["Please don't study alone 🙏", 'Library, co-working or a call'], 330)],
+    [3.4, () => { label(["Please don't study alone 🙏"], 330); label(['Join a library, co-working space,', 'or study on a virtual call', 'with others.'], 436); }],
   ],
 };
 function draw(t) {
