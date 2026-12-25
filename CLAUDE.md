@@ -29,6 +29,28 @@ Indian students preparing for placements, plus people interested in self-improve
 
 ---
 
+## What we learned: calm first 3 seconds (OOP vs Computer Networks)
+I noticed the OOP reel feels smooth and the Computer Networks (CN) reel feels overwhelming. We measured both frame by frame (`oop-natural-v1`, `computer-networks-v3`). **Follow these rules in new reels:**
+1. **Hook:** one short sentence, 2 matching white labels with black text. No yellow box, no second font
+2. **First 3 s:** keep one calm, steady shot. Change only the text and pop the screenshot up on that same shot
+3. **Text:** always in the same place (y 330)
+4. **Faster clips:** only in the middle, never in the hook. No time-lapse in the hook
+5. **Ending:** go back to the opening shot, so it loops
+6. **Hook background:** plain, like a ceiling or wall, not busy frames
+
+| | OOP (smooth) | CN v3 (overwhelming) |
+|---|---|---|
+| Hook | 6 words, 2 white labels | 9 words, 3 labels, 2 fonts, yellow box |
+| First change | 1.5 s, same shot | 1.8 s, everything changes, about 4x bigger jump |
+| Hook movement | Calm | About 4x more |
+| First cut | 2.9 s | 1.8 s |
+
+OOP has more cuts (5 vs 2) and shorter scenes, so the problem is not speed. It is changing everything at once at the start. This is about how the reels feel: we have not checked it against Instagram retention yet.
+
+**Best opening clip:** me writing with the blue pen beside the laptop (opens the OOP reel). Ask me for the original.
+
+---
+
 ## Style 1: Natural (default, my favourite)
 Looks like I filmed and edited it on my phone. I called the first one "perfect". I moved to it because the animated version looked "like an ad".
 
