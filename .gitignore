@@ -6,3 +6,6 @@ sfx.wav
 *.mp4
 *.mov
 *.zip
+animals/out/
+animals/photos/
+__pycache__/
