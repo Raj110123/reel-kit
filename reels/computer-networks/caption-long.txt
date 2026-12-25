@@ -1,0 +1,36 @@
+Comment "NETWORK" and I'll DM you my ChatGPT prompt 👇
+
+How I prepare Computer Networks for placements: ChatGPT interviews me, scores every answer out of 10, then tests me only on my weak topics.
+
+My first score? 5.5/10 😅 HTTP status codes got me: 4/10.
+
+📌 Computer Networks interview questions to revise:
+✅ OSI model vs TCP/IP model
+✅ TCP vs UDP
+✅ TCP 3-way handshake
+✅ IP address, MAC address, IPv4 vs IPv6
+✅ Subnetting
+✅ DNS, DHCP, ARP and NAT
+✅ HTTP vs HTTPS and status codes
+✅ Ports and sockets
+✅ Router vs switch vs hub
+✅ Congestion control vs flow control
+✅ What happens when you type a URL?
+
+📚 Full CSE placement preparation:
+DSA (arrays, strings, linked list, trees, graphs, DP), LeetCode, OOP, DBMS, SQL, Operating Systems, system design basics, aptitude, projects, resume and HR interview.
+
+🏢 Preparing for software engineer or SDE roles at companies like:
+Amazon, Google, Microsoft, Flipkart, Adobe, Walmart, Goldman Sachs, TCS, Infosys, Wipro, Accenture, Cognizant, Capgemini or Deloitte? Revise your core subjects along with DSA.
+
+🎥 Free YouTube channels students use:
+Gate Smashers and Neso Academy for Computer Networks. Striver (takeUforward), Love Babbar, Apna College and CodeWithHarry for DSA and coding.
+Watch there, then test yourself with the prompt.
+
+🎓 For BTech, BE, BCA and MCA students, final year students and freshers preparing for campus placements, off campus drives, online assessments and technical interviews.
+
+Save this and send it to a friend with placements coming up 🤝
+
+Which topic is your weakest? 👇
+
+#computernetworks #placements #dsa #codinginterview #softwareengineer
