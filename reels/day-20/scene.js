@@ -3,7 +3,7 @@ const W = 1080, H = 1920;
 const cv = document.getElementById('c'), g = cv.getContext('2d');
 const cl = x => Math.min(1, Math.max(0, x)), p = (t, s, d) => cl((t - s) / d);
 let bgImg = null, vidImg = null; const IM = {};
-async function ready() { for (const k of ['nums']) { const i = new Image; i.src = `clips/${k}.png`; await i.decode(); IM[k] = i; } }
+async function ready() { for (const k of []) { const i = new Image; i.src = `clips/${k}.png`; await i.decode(); IM[k] = i; } }
 const FONT = z => `600 ${z}px "Inter", "Noto Color Emoji"`;
 
 // one white label per line, like Instagram's own text tool
@@ -29,15 +29,12 @@ function sticker(im, y0, y1, y, rot, fn, w = 880) {
 // quick finger underline, screenshot units
 function line(x1, x2, y, k, col = '#FF3B30') { if (k <= 0) return; g.strokeStyle = col; g.lineWidth = 8; g.lineCap = g.lineJoin = 'round'; g.beginPath(); for (let j = 0; j <= 30 * k; j++) { const a = x1 + (x2 - x1) * j / 30, b = y + 3 * Math.sin(j * .4 + x2) - j * .12; j ? g.lineTo(a, b) : g.moveTo(a, b); } g.stroke(); }
 const GR = '#34C759';
-const ease = x => 1 - (1 - x) ** 3;
 const REELS = {
-  // one shot and one portfolio page all the way. It stops on Hiring Agent, so the last scene only changes the text
-  'day-20': [[7.5, t => {
-    label(t < 1.5 ? ['Day 20 of trying', 'to get an MNC offer'] : t < 4.9 ? ['Made my portfolio website', 'with Claude Code 👀'] : ['Worked from home today.', 'Still building my hiring agent.'], 330);
-    sticker(vidImg, 0, 976, 560, -1, () => line(38, 460, 648, p(t, 5.6, .35), GR), 820);
-    if (t >= 2.5 && t < 4.9) label(['Comment "PORTFOLIO"', "I'll send the prompt 👇"], 1480);
-    const k = ease(p(t, 4.9, .4)); // numbers slide in where the comment line was
-    if (k > 0) { g.globalAlpha = k; sticker(IM.nums, 0, 214, 1475 + 60 * (1 - k), -1, () => loop(532, 106, 50, 31, p(t, 6.2, .35), 1, GR), 820); g.globalAlpha = 1; }
+  // one shot and one portfolio page all the way; only the text changes
+  'day-20': [[5, t => {
+    label(t < 1.5 ? ['Day 20 of trying', 'to get an MNC offer'] : ['Made my portfolio website', 'with Claude Code 👀'], 330);
+    sticker(vidImg, 0, 976, 560, -1, () => {}, 820);
+    if (t >= 2.5) label(['Comment "PORTFOLIO"', "I'll send the prompt 👇"], 1480);
   }]],
 };
 function draw(t) {
