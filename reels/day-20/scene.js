@@ -32,10 +32,10 @@ const GR = '#34C759';
 const REELS = {
   // one shot all the way; the portfolio stays in place while the text above it changes
   'day-20': [
-    [5.4, t => {
-      label(t < 2 ? ['Day 20 of trying', 'to get an MNC offer'] : ['Made my portfolio website', 'with Claude Code 👀'], 330);
+    [4.9, t => {
+      label(t < 1.5 ? ['Day 20 of trying', 'to get an MNC offer'] : ['Made my portfolio website', 'with Claude Code 👀'], 330);
       sticker(vidImg, 0, 976, 560, -1, () => {}, 820);
-      if (t >= 3) label(['Comment "PORTFOLIO"', "I'll send the prompt 👇"], 1480);
+      if (t >= 2.5) label(['Comment "PORTFOLIO"', "I'll send the prompt 👇"], 1480);
     }],
     [2.6, t => {
       label(['Worked from home today.', 'Still building my hiring agent.'], 330);
