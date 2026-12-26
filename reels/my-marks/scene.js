@@ -1,10 +1,11 @@
-// One page over a clear clip: white label blocks with emojis, and the lines appear one by one. The text is in rows.js, which is not in git
+// One page over a clear clip: white label blocks with emojis, and all the text is there from the start. The text is in rows.js, which is not in git
 const W = 1080, H = 1920, cv = document.getElementById('c'), g = cv.getContext('2d');
 let bgImg = null, vidImg = null; async function ready() {}
 const Z = 56, LH = 72, PX = 26, GAP = 26, Y0 = 215;
 const font = () => { g.font = `600 ${Z}px "Barlow Condensed", "Noto Color Emoji"`; };
 function draw(t) {
-  t += 1e-4; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.drawImage(bgImg, 0, 0, W, H); font(); g.textBaseline = 'alphabetic'; g.textAlign = 'left';
+  t = 99; // all text together from the first frame
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.drawImage(bgImg, 0, 0, W, H); font(); g.textBaseline = 'alphabetic'; g.textAlign = 'left';
   let y = Y0;
   for (const block of BLOCKS) {
     const on = block.filter(([s]) => t >= s);
