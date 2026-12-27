@@ -1,0 +1,34 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:Inter;font-weight:600;src:url(node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2)}
+@font-face{font-family:JB;font-weight:600;src:url(node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-600-normal.woff2),url(node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2)}
+*{box-sizing:border-box;margin:0}
+.s{width:1080px;height:1350px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:44px;padding-top:120px;font:600 60px/1.42 Inter,"Noto Color Emoji";color:#111}
+.s:before{content:"";position:absolute;inset:-30px;background:url(img/bg.jpg) 50% 30%/cover;z-index:-1}.s{z-index:0}.s.q:before{filter:blur(14px) brightness(.93)}
+.q{justify-content:center;padding:0 0 60px!important}
+.t{text-align:center}.t span{background:#fff;padding:4px 26px 8px;border-radius:16px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.big{font-size:100px;line-height:1.38}.sm{font-size:50px}
+img,pre,.c{width:940px;border-radius:36px;box-shadow:0 8px 34px #0006}img{transform:rotate(-1deg)}
+pre{background:#101114;color:#eee;font:600 35px/1.42 JB;padding:38px 44px}pre b{color:#FFB454}
+.c{background:#fff;padding:44px 52px;font-size:47px;line-height:1.35}.c p+p{margin-top:28px}.r{color:#E0352B}.g{color:#1E9E46}
+.n{position:absolute;right:44px;bottom:40px;font-size:36px;background:#fff;border-radius:12px;padding:2px 18px}
+</style>
+<div class=s><div class="t big"><span>How I prepare<br>OOP for<br>placements 👀</span></div><div class="t" style="margin-top:480px"><span>One question got me 💀<br>Swipe 👉</span></div></div>
+<div class="s q"><div class=t><span>I made ChatGPT my interviewer.<br>36 questions, 6 rounds.</span></div><img src=img/a.png><div class=n>2/7</div></div>
+<div class="s q" style="padding-top:80px"><div class=t><span>Question 3 got me 💀<br>What does this print?</span></div><pre>class A {
+  A() {
+    System.out.println("A constructor");
+    show();
+  }
+  void show() { }
+}
+class B extends A {
+  int x = 100;
+  void show() {
+    System.out.println("x = " + <b>x</b>);
+  }
+}
+<b>new B();</b></pre><div class=t style="font-size:50px"><span>Guess first, then swipe 👉</span></div><div class=n>3/7</div></div>
+<div class="s q"><div class=t><span>I said x = 100.<br>5.5/10. Ouch 😅</span></div><img src=img/b.png><div class="t"><span>The right answer: <span class=g style="padding:0">x = 0</span></span></div><div class=n>4/7</div></div>
+<div class="s q"><div class=t><span>Why is it 0?</span></div><div class=c><p>1. A's constructor runs <span class=g>first</span>.</p><p>2. It calls show(). The object is a B, so <span class=g>B's show()</span> runs.</p><p>3. But x = 100 hasn't run yet. So x is still <span class=r>0</span>, the default for int.</p></div><div class="t sm"><span>Tip: don't call a method from a<br>constructor if a child can override it.</span></div><div class=n>5/7</div></div>
+<div class="s q"><div class=t><span>Then it shows my weak topics.<br>So I know what to revise.</span></div><img src=img/c.png><div class="t sm"><span>Overloading: 3/10. That's next.</span></div><div class=n>6/7</div></div>
+<div class=s><div class="t big" style="font-size:88px"><span>Comment "OOP"<br>I'll send the prompt 👇</span></div><div class="t" style="margin-top:560px"><span>Save this for your interview 📌<br>It works for OS and DBMS too.</span></div></div>
