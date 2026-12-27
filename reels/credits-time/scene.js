@@ -15,8 +15,8 @@ function label(lines, y, z = 58) {
 }
 const REELS = { // one shot all the way, only the text changes
   'credits-time': [
-    [3, () => label(["I've never worked harder than", 'when Claude gave 2x usage 😭'], 330)],
-    [4, () => label(['I wish I cared about my time', 'as much as my credits.'], 330)],
+    [2, () => label(["I've never worked harder than", 'when Claude gave 2x usage 😭'], 330)],
+    [2, () => label(['I wish I cared about my time', 'as much as my credits.'], 330)],
   ],
 };
 function draw(t) {
