@@ -1,0 +1,75 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:Inter;font-weight:500;src:url(node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:800;src:url(node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2)}
+@font-face{font-family:JB;font-weight:500;src:url(node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2)}
+*{box-sizing:border-box;margin:0}body{width:5400px;height:1350px;position:relative;overflow:hidden}
+:root{--ink:#14181A;--soft:#5A6466;--paper:#E8ECEC;--rule:#D3DADB;--pen:#6CC5C1;--red:#F0443A;--green:#1FA850}
+.s{width:1080px;height:1350px;position:absolute;top:0;overflow:hidden;color:var(--ink);font:500 42px/1.4 Inter,"Noto Color Emoji";background:repeating-linear-gradient(var(--paper) 0 73px,var(--rule) 73px 75px)}
+.s>*{position:absolute}.s svg{left:0;top:0;overflow:visible}
+h1,h2{font-weight:800;letter-spacing:-.045em}h1{font-size:168px;line-height:1.04}h2{font-size:112px;line-height:1}
+.l{background:#fff;border-radius:22px;padding:18px 34px;font-weight:600;box-shadow:0 2px 0 #cbd3d4,0 18px 40px -14px #14181a40;white-space:nowrap}
+.card{background:#fff;border-radius:36px;box-shadow:0 2px 0 #cbd3d4,0 40px 80px -30px #14181a59}
+.step{display:flex;gap:40px;align-items:flex-start;padding:40px 0;border-top:2px solid #E6EAEA}.step:first-child{border:0}
+.step b{font-weight:800;font-size:92px;line-height:.9;letter-spacing:-.05em;width:74px;color:var(--pen)}
+.step p{font-weight:600;font-size:46px;line-height:1.25;letter-spacing:-.015em}.step small{display:block;font:500 36px/1.35 Inter;letter-spacing:0;color:var(--soft);margin-top:8px}
+pre{background:var(--ink);color:#E9EEEE;border-radius:36px;padding:44px 56px;font:500 35px/1.46 JB;box-shadow:0 40px 80px -30px #14181a99}
+pre i{font-style:normal;color:#7FD6D2}pre u{text-decoration:none;color:#FFC56B}pre em{font-style:normal;color:#A9C99A}
+</style><body>
+<div class=s style="left:0" data-x=0>
+ <h1 style="left:80px;top:130px">How I<br>prepare<br>OOP for<br>place&shy;ments</h1>
+ <div class=l style="left:80px;top:1010px;font-size:46px">One question got me 5.5/10 💀</div>
+</div>
+<div class=s style="left:1080px" data-x=1080>
+ <h2 style="left:80px;top:110px">ChatGPT is my<br>interviewer</h2>
+ <div class=card style="left:80px;top:415px;width:920px;padding:24px 56px">
+  <div class=step><b>1</b><p>It asks 36 questions<small>6 rounds, one question at a time</small></p></div>
+  <div class=step><b>2</b><p>I answer. It scores me out of 10<small>And tells me what I missed</small></p></div>
+  <div class=step><b>3</b><p>It finds my weak topics<small>Mine: overloading, 3/10 😅</small></p></div>
+ </div>
+</div>
+<div class=s style="left:2160px" data-x=2160>
+ <h2 style="left:80px;top:100px">What does<br>this print?</h2>
+ <pre style="left:80px;top:375px;width:920px"><i>class</i> A {
+  A() { show(); }
+  <i>void</i> show() { }
+}
+
+<i>class</i> B <i>extends</i> A {
+  <i>int</i> x = <u>100</u>;
+  <i>void</i> show() {
+    System.out.println(<em>"x = "</em> + x);
+  }
+}
+
+<i>new</i> B();</pre>
+ <div class=l style="left:80px;top:1190px">Guess before you swipe 👀</div>
+</div>
+<div class=s style="left:3240px" data-x=3240>
+ <div class=l style="left:80px;top:110px;font-size:46px">I said x = 100</div>
+ <h1 style="left:80px;top:250px;font-size:300px;white-space:nowrap">x = 0</h1>
+ <div class=card style="left:80px;top:655px;width:920px;padding:24px 56px">
+  <div class=step><b>1</b><p>A's constructor runs first</p></div>
+  <div class=step><b>2</b><p>It calls B's show()<small>The object is a B, so B's version runs</small></p></div>
+  <div class=step><b>3</b><p>x = 100 hasn't run yet<small>So x is still 0, the default for int</small></p></div>
+ </div>
+</div>
+<div class=s style="left:4320px" data-x=4320>
+ <h1 style="left:80px;top:170px;font-size:158px">Want my<br>prompt?</h1>
+ <div class=card style="left:80px;top:560px;width:920px;padding:52px 56px">
+  <p style="font-weight:600;font-size:46px;color:var(--soft)">Comment</p>
+  <p style="font-weight:800;font-size:210px;line-height:1;letter-spacing:-.05em">OOP</p>
+  <p style="font-weight:600;font-size:46px;margin-top:16px">and I'll send it to you</p>
+ </div>
+ <div class=l style="left:80px;top:1150px">Save this for your next interview 📌</div>
+</div>
+<script>
+// one pen line across all 5 pages, under the text, plus finger marks in the reel colours
+const PEN='M 700 1350 C 640 1230 760 1180 860 1225 S 1020 1230 1080 1180 C 1240 1050 1190 1270 1400 1265 S 2000 1290 2160 1240 C 2420 1150 2560 700 2780 420 C 2900 250 2960 130 3060 150 C 3180 175 3190 420 3205 640 S 3230 860 3255 1040 S 3290 1300 3480 1300 S 4060 1310 4180 1296 S 4290 1100 4290 900 S 4270 80 4460 76 S 4880 70 5000 84 S 5240 190 5236 320 S 5170 440 5120 500 M 5122 415 L 5116 506 L 5208 498';
+const M={0:'<path d="M 84 640 C 200 626 330 652 455 634" stroke="var(--green)"/>',
+3240:'<path d="M 236 156 C 300 142 350 166 408 146" stroke="var(--red)" style="stroke-width:10"/><path d="M 660 258 C 478 250 462 548 640 558 S 800 440 765 330 S 640 240 580 292" stroke="var(--green)"/>',
+4320:'<path d="M 140 880 C 260 862 400 890 560 868" stroke="var(--green)"/>'};
+for(const s of document.querySelectorAll('.s')){const x=+s.dataset.x;const v=(h,z)=>{const e=document.createElementNS('http://www.w3.org/2000/svg','svg');e.setAttribute('width',1080);e.setAttribute('height',1350);e.style.zIndex=z;e.innerHTML=h;return e};
+ s.prepend(v(`<g transform="translate(${-x} 0)"><path d="${PEN}" fill="none" stroke="var(--pen)" stroke-width="26" stroke-linecap="round"/></g>`,0));
+ if(M[x])s.append(v(`<g fill="none" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">${M[x]}</g>`,3))}
+</script>
