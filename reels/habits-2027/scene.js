@@ -38,7 +38,7 @@ function under(line, words, i, k) {
 const tip = (a, proof, fn) => t => { label(a, 330); if (t >= .5) label(proof, 530, 46); if (fn) fn(t); };
 const REELS = {
   'habits-2027': [
-    [2, () => label(['5 habits for 2027.', 'I checked the research 👀'], 330)],
+    [2.6, tip(['5 habits to stop wasting your day', 'and be more productive in 2027'], ['I checked the research 👀'])],
     [2.8, tip(['1. Wake up.', "Don't touch your phone."], ['Avoid a dopamine overload', 'first thing in the morning 🧠'])],
     [3, tip(['2. Decide when and where', "you'll do each task."], ['94 studies. Why? The decision', 'is made, so you just start ✅'])],
     [2.6, tip(['3. Keep your phone', 'out of sight.'], ['Andrew Huberman says it too:', 'put it in another room 🎧'])],
