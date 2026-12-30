@@ -39,10 +39,10 @@ const tip = (a, proof, fn) => t => { label(a, 330); if (t >= .5) label(proof, 53
 const REELS = {
   'habits-2027': [
     [2.6, tip(['5 habits to stop wasting your day', 'and be more productive in 2027'], ['I checked the research 👀'])],
-    [2.8, tip(['1. Wake up.', "Don't touch your phone."], ['Avoid a dopamine overload', 'first thing in the morning 🧠'])],
-    [3, tip(['2. Decide when and where', "you'll do each task."], ['94 studies. Why? The decision', 'is made, so you just start ✅'])],
-    [2.6, tip(['3. Keep your phone', 'out of sight.'], ['Andrew Huberman says it too:', 'put it in another room 🎧'])],
-    [2.6, tip(["4. Don't study alone", 'at home.'], ['My hours: 9 → 35 a week ✅'], t => { if (t >= .5) sticker(IM.cal, 0, 263, 960, -1, () => { line(20, 900, 118, p(t, .9, .35)); line(20, 900, 249, p(t, 1.3, .35), GR); }, 960); })],
+    [3.3, tip(['1. Wake up.', "Don't touch your phone."], ['Avoid a dopamine overload', 'first thing in the morning 🧠'])],
+    [3.5, tip(['2. Decide when and where', "you'll do each task."], ['94 studies. Why? The decision', 'is made, so you just start ✅'])],
+    [3.1, tip(['3. Keep your phone', 'out of sight.'], ['Andrew Huberman says it too:', 'put it in another room 🎧'])],
+    [3.1, tip(["4. Don't study alone", 'at home.'], ['My hours: 9 → 35 a week ✅'], t => { if (t >= .5) sticker(IM.cal, 0, 263, 960, -1, () => { line(20, 900, 118, p(t, .9, .35)); line(20, 900, 249, p(t, 1.3, .35), GR); }, 960); })],
     [3, tip(["5. Write tomorrow's tasks", 'before you sleep.'], ['Why? It clears your head. People', 'fell asleep ~9 min faster ✅'])],
   ],
 };
