@@ -5,7 +5,7 @@ TM='zscale=t=linear:npl=170,format=gbrpf32le,zscale=p=bt709,tonemap=mobius:desat
 UP='scale=1080:1920:flags=lanczos'
 cut() { ffmpeg -v error -y -ss $3 -i "$U"/*$2* -vf "$4" -frames:v $5 -q:v 2 clips/raw/$1-%04d.jpg; }  # name clip start filter frames
 cut a IMG_8840 0 "fps=30,$TM,eq=saturation=1.05,$UP" 252 &                                               # pen: hook, tip 1, tip 5 (so it loops)
-cut c IMG_8870 1.25 "setpts=PTS*2.5,fps=30,$TM,eq=saturation=.6,crop=iw*.68:ih*.68:iw*.16:ih*.3,$UP" 90 & # tip 2
+cut c IMG_8840 5.4 "fps=30,$TM,eq=saturation=1.05,crop=iw*.6:ih*.6:iw*.4:ih*.4,$UP" 90 &  # tip 2: close-up of the writing hand
 cut e IMG_8871 2.45 "setpts=PTS*2.1,fps=30,$TM,eq=saturation=.6,$UP" 78 &                                # tip 4, starts after the strangers' faces
 python3 -c "
 from PIL import Image, ImageDraw, ImageFilter
