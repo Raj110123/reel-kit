@@ -39,8 +39,8 @@ const tip = (a, b) => t => { label(a, 330, 56); if (t >= .6) label(b, 530, 46); 
 const REELS = {
   'dsa-2027': [
     [2.2, () => label(['Save this for 2027 📌', '3 DSA tips I wish I knew'], 330, 56)],
-    [3.3, tip(["1. You're not stuck on the question.", "You're stuck on one step."], ['Find that step, write it down,', 'and work only on that ✍️'])],
-    [3.1, tip(['2. Hard question? Write 3', 'approaches before the solution.'], ['Write them down,', 'however bad they are 😅'])],
+    [3.6, tip(["1. You're not stuck on the question.", "You're stuck on one step."], ['Find that step, write it down,', 'and work only on that ✍️'])],
+    [3.4, tip(['2. Hard question? Write 3', 'approaches before the solution.'], ['Write them down,', 'however bad they are 😅'])],
     [3.2, tip(['3. Test all topics together,', 'not one at a time.'], ['It shows your weak topics.', 'Note them down 📒'])],
   ],
 };
