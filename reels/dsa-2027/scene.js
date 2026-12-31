@@ -37,6 +37,14 @@ function under(line, words, i, k) {
 // same places every time: tip at y 330, the smaller line under it 0.6 s later
 const tip = (a, b) => t => { label(a, 330, 56); if (t >= .6) label(b, 530, 46); };
 const REELS = {
+  // the reverse: 3 mistakes with the fix under each, one page, 4 s
+  'dsa-mistakes': [[4, () => {
+    label(["Don't make these DSA", 'mistakes in 2027 🛑'], 250, 78);
+    [['❌ Rereading the question 10 times', '✅ Work only on the step where you got stuck'],
+     ['❌ Opening the solution in 5 minutes', '✅ Write 3 approaches first, even bad ones'],
+     ['❌ Testing one topic at a time', '✅ Mix random questions, like an interview']]
+      .forEach(([a, b], i) => { label([a], 530 + i * 196, 52); label([b], 610 + i * 196, 42); });
+  }]],
   // everything on one page, 4 s
   'dsa-short': [[4, () => {
     label(['Still stuck in DSA?', 'Fix these 3 in 2027 📌'], 250, 78);
