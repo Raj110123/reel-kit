@@ -37,6 +37,14 @@ function under(line, words, i, k) {
 // same places every time: tip at y 330, the smaller line under it 0.6 s later
 const tip = (a, b) => t => { label(a, 330, 56); if (t >= .6) label(b, 530, 46); };
 const REELS = {
+  // everything on one page, 4 s
+  'dsa-short': [[4, () => {
+    label(['Still stuck in DSA?', 'Fix these 3 in 2027 📌'], 250, 78);
+    [["1. Find the one step you're stuck on", '(not "I can\'t solve it", but "when do I', 'move the left pointer?" Work only on that ✍️)'],
+     ['2. Write 3 approaches first', '(before the solution. Brute force counts,', 'and bad ideas count too 😅)'],
+     ['3. Test all topics together', "(in an interview, nobody tells you", "it's a sliding window question 👀)"]]
+      .forEach(([a, ...b], i) => { label([a], 520 + i * 256, 50); label(b, 589 + i * 256, 42); });
+  }]],
   'dsa-2027': [
     [2.2, () => label(['Save this for 2027 📌', '3 DSA tips I wish I knew'], 330, 56)],
     [3.6, tip(["1. You're not stuck on the question.", "You're stuck on one step."], ['Find that step, write it down,', 'and work only on that ✍️'])],
