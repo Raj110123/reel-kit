@@ -47,7 +47,7 @@ const page = (offers, end) => {
   if (end) label(["2027, I'm not done."], 1262, 66);
 };
 const REELS = {
-  'wrapped-2026': [[2.8, () => page('???')], [1, () => page('0 💀')], [2.2, () => page('0 💀', true)]],
+  'wrapped-2026': [[4, () => page('0 💀', true)]], // everything on screen from the first frame
 };
 function draw(t) {
   t += 1e-4; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.drawImage(bgImg, 0, 0, W, H);
