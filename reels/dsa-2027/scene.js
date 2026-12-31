@@ -36,7 +36,20 @@ function under(line, words, i, k) {
 }
 // same places every time: tip at y 330, the smaller line under it 0.6 s later
 const tip = (a, b) => t => { label(a, 330, 56); if (t >= .6) label(b, 530, 46); };
+// one tier row: coloured letter box, then white labels
+function tier(k, col, a, b, y) {
+  g.fillStyle = col; g.beginPath(); g.roundRect(70, y, 132, 132, 22); g.fill(); g.fillStyle = '#111'; g.font = '700 84px "Inter"'; g.textAlign = 'center'; g.fillText(k, 136, y + 97);
+  g.textAlign = 'left'; g.font = FONT(48); const w = g.measureText(a).width; g.fillStyle = '#fff'; g.beginPath(); g.roundRect(218, y, Math.max(w, (g.font = FONT(38), g.measureText(b).width)) + 44, 132, 18); g.fill();
+  g.fillStyle = '#111'; g.font = FONT(48); g.fillText(a, 240, y + 58); g.fillStyle = '#555'; g.font = FONT(38); g.fillText(b, 240, y + 108); g.textAlign = 'center';
+}
 const REELS = {
+  // tier list, one page
+  'prep-tiers': [[5, () => {
+    label(['Placement prep, ranked', 'by a jobless 2026 grad 💀'], 230, 70);
+    [['S', '#FF7F7F', 'DSA + mock interviews', 'you need both'], ['A', '#FFBF7F', '1 real project', 'that you can explain well'], ['B', '#FFE680', 'OOP, DBMS, OS, CN', 'revise, then get tested'],
+     ['C', '#B5E68A', '9+ CGPA', 'I have 9.1. Still no offer'], ['D', '#8FC7FF', '10 certificates', 'a project proves more']]
+      .forEach(([k, c, a, b], i) => tier(k, c, a, b, 480 + i * 152));
+  }]],
   // the reverse: 3 mistakes with the fix under each, one page, 4 s
   'dsa-mistakes': [[4, () => {
     label(["Don't make these DSA", 'mistakes in 2027 🛑'], 250, 78);
