@@ -37,7 +37,7 @@ function under(line, words, i, k) {
 const REELS = {
   'project-answer': [[4, () => {
     label(['"Tell me about', 'your project" 🎤'], 220, 78);
-    label(['❌ "I used Shopify and Razorpay"'], 480, 48); label(["(that's a tool list, not an answer)"], 546, 40);
+    label(['❌ "I used Python, React and MongoDB"'], 480, 48); label(["(that's a tech list, not an answer)"], 546, 40);
     label(['✅ Say it in this order:'], 656, 52);
     [['1. The problem', '"A small brand needed to sell online"'], ['2. What I built', '"A store with Razorpay + Shiprocket"'], ['3. The result', '"Customers can pay and track orders"']]
       .forEach(([a, b], i) => { label([a], 758 + i * 150, 46); label([b], 821 + i * 150, 40); });
