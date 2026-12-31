@@ -40,7 +40,8 @@ const REELS = {
   // everything on one page, 4 s
   'habits-short': [[4, () => {
     label(['5 habits to stop wasting', 'your day in 2027 📌'], 250, 74);
-    ['1. No phone after waking up', '2. Fix a time for every task', '3. Phone in another room', "4. Don't study alone at home", '5. Plan tomorrow before bed'].forEach((l, i) => label([l], 520 + i * 100, 54));
+[['1. No phone after waking up', '(avoid a dopamine overload 🧠)'], ['2. Fix a time and place for each task', '(94 studies back this ✅)'], ['3. Keep your phone in another room', '(Andrew Huberman says it too 🎧)'], ["4. Don't study alone at home", '(my hours: 9 → 35 a week 📈)'], ["5. Write tomorrow's tasks before bed", '(people fell asleep ~9 min faster 😴)']]
+      .forEach(([a, b], i) => { label([a], 500 + i * 176, 52); label([b], 572 + i * 176, 42); });
   }]],
   'habits-2027': [
     [2.6, tip(['5 habits to stop wasting your day', 'and be more productive in 2027'], ['I checked the research 👀'])],
