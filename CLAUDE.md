@@ -173,6 +173,10 @@ Say plainly that you can't hear audio. Natural reels are silent, so remind me to
 
 **Captions:** first line is a hook, then 1 to 3 short lines, the full prompt if the video promises one, and a question at the end. Space out reels that share the same clips.
 
+**Keyword bank (DSA and placement captions).** I asked to keep these. Put them at the end of a caption, comma separated, then 5 hashtags. Use only the ones that fit the reel:
+DSA preparation, DSA with Java, Data Structures and Algorithms, coding interview preparation, placement preparation, 10 LPA package, SDE 1 preparation, fresher software engineer, MNC placement, problem solving skills, logic building, thinking like a programmer, Java programming, DSA for beginners, Striver A2Z DSA Sheet, Apna College Sigma 9, coding questions, interview preparation, flowchart programming, pseudocode writing, dry run coding, algorithm thinking, programming fundamentals, 100 days of DSA, software engineer journey
+Hashtags: #100DaysOfDSA #JavaDSA #SDE1Aspirant #CodingJourney #PlacementPreparation
+
 **Clips that help most:** 4 to 6 per reel, about 5 s each, phone held still: typing, writing, opening the laptop, walking in.
 
 ## Building a reel with the kit
