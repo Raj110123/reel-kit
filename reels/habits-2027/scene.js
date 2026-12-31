@@ -37,6 +37,11 @@ function under(line, words, i, k) {
 // same places every time: tip at y 330, the evidence under it 0.5 s later
 const tip = (a, proof, fn) => t => { label(a, 330); if (t >= .5) label(proof, 530, 46); if (fn) fn(t); };
 const REELS = {
+  // everything on one page, 4 s
+  'habits-short': [[4, () => {
+    label(['5 habits to stop wasting', 'your day in 2027 📌'], 250, 74);
+    ['1. No phone after waking up', '2. Fix a time for every task', '3. Phone in another room', "4. Don't study alone at home", '5. Plan tomorrow before bed'].forEach((l, i) => label([l], 520 + i * 100, 54));
+  }]],
   'habits-2027': [
     [2.6, tip(['5 habits to stop wasting your day', 'and be more productive in 2027'], ['I checked the research 👀'])],
     [3.3, tip(['1. Wake up.', "Don't touch your phone."], ['Avoid a dopamine overload', 'first thing in the morning 🧠'])],
