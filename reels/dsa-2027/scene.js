@@ -44,7 +44,7 @@ function tier(k, col, a, b, y) {
 }
 const REELS = {
   // tier list, one page
-  'prep-tiers': [[5, () => {
+  'prep-tiers': [[4, () => {
     label(['Placement prep, ranked', 'by a jobless 2026 grad 💀'], 230, 70);
     [['S', '#FF7F7F', 'Communication', "a must. Can't explain it? Doesn't count"], ['S', '#FF7F7F', 'DSA + mock interviews', 'you need both'],
      ['A', '#FFBF7F', 'Your internship story', 'keep it straight: real problems you solved'], ['A', '#FFBF7F', 'Sitting for every company', "I got greedy. Don't 💀"],
