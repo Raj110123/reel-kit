@@ -40,10 +40,12 @@ const REELS = {
   // everything on one page, 4 s
   'dsa-short': [[4, () => {
     label(['Still stuck in DSA?', 'Fix these 3 in 2027 📌'], 250, 78);
-    [["1. Find the one step you're stuck on", '(not "I can\'t solve it", but "when do I', 'move the left pointer?" Work only on that ✍️)'],
-     ['2. Write 3 approaches first', '(before the solution. Brute force counts,', 'and bad ideas count too 😅)'],
-     ['3. Test all topics together', "(in an interview, nobody tells you", "it's a sliding window question 👀)"]]
-      .forEach(([a, ...b], i) => { label([a], 520 + i * 256, 50); label(b, 589 + i * 256, 42); });
+    label(["1. You're not stuck on the question.", "You're stuck on one step."], 505, 50);
+    label(['(find that step, write it down,', 'and work only on that ✍️)'], 645, 42);
+    label(['❌ "I can\'t do DP"  ✅ "I can\'t find the base case"'], 776, 38);
+    [['2. Write 3 approaches first', '(before the solution. Brute force counts,', 'and bad ideas count too 😅)'],
+     ['3. Test all topics together', '(in an interview, nobody tells you', "it's a sliding window question 👀)"]]
+      .forEach(([a, ...b], i) => { label([a], 880 + i * 238, 50); label(b, 949 + i * 238, 42); });
   }]],
   'dsa-2027': [
     [2.2, () => label(['Save this for 2027 📌', '3 DSA tips I wish I knew'], 330, 56)],
