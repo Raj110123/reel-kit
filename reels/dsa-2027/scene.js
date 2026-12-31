@@ -46,9 +46,10 @@ const REELS = {
   // tier list, one page
   'prep-tiers': [[5, () => {
     label(['Placement prep, ranked', 'by a jobless 2026 grad 💀'], 230, 70);
-    [['S', '#FF7F7F', 'DSA + mock interviews', 'you need both'], ['A', '#FFBF7F', '1 real project', 'that you can explain well'], ['B', '#FFE680', 'OOP, DBMS, OS, CN', 'revise, then get tested'],
-     ['C', '#B5E68A', '9+ CGPA', 'I have 9.1. Still no offer'], ['D', '#8FC7FF', '10 certificates', 'a project proves more']]
-      .forEach(([k, c, a, b], i) => tier(k, c, a, b, 480 + i * 152));
+    [['S', '#FF7F7F', 'Communication', "a must. Can't explain it? Doesn't count"], ['S', '#FF7F7F', 'DSA + mock interviews', 'you need both'],
+     ['A', '#FFBF7F', 'Your internship story', 'keep it straight: real problems you solved'], ['A', '#FFBF7F', 'Sitting for every company', "I got greedy. Don't 💀"],
+     ['B', '#FFE680', 'OOP, DBMS, OS, CN', 'revise, then get tested'], ['C', '#B5E68A', '9+ CGPA', 'I have 9.1. Still no offer']]
+      .forEach(([k, c, a, b], i) => tier(k, c, a, b, 470 + i * 150));
   }]],
   // the reverse: 3 mistakes with the fix under each, one page, 4 s
   'dsa-mistakes': [[4, () => {
