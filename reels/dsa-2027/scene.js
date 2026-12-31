@@ -43,12 +43,12 @@ function tier(k, col, a, b, y) {
   g.fillStyle = '#111'; g.font = FONT(48); g.fillText(a, 240, y + 58); g.fillStyle = '#555'; g.font = FONT(38); g.fillText(b, 240, y + 108); g.textAlign = 'center';
 }
 const REELS = {
-  // if I started over, one page
+  // if I started college again, one page
   'start-over': [[4, () => {
-    label(['If I started DSA', 'again in 2027 🔁'], 230, 78);
-    [['1. Stop hiding in easy topics', '(I solved 131 array questions, only 3 trie 💀)'], ['2. Learn patterns, not questions', '("longest substring" → sliding window)'],
-     ['3. Take mixed tests from month 1', '(not after finishing the whole sheet)'], ['4. Redo what I got wrong', '(3 days later, without looking at notes)']]
-      .forEach(([a, b], i) => { label([a], 500 + i * 172, 52); label([b], 572 + i * 172, 40); });
+    label(['If I started', 'college again 🔁'], 230, 78);
+    [['1. Sit for every company', '(I got greedy 💀)'], ['2. Work on communication', "(it's a must)"],
+     ['3. Build skills early', "(I didn't)"], ['4. Join a committee', '(I never joined one)']]
+      .forEach(([a, b], i) => { label([a], 500 + i * 172, 54); label([b], 574 + i * 172, 42); });
   }]],
   // tier list, one page
   'prep-tiers': [[4, () => {
