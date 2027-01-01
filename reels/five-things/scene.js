@@ -49,7 +49,9 @@ const point = ([a, b], i) => [EACH, t => {
   soft(Math.min(p(t, 0, IN), o), () => label(a, 330)); soft(Math.min(p(t, .9, IN), o), () => label(b, 530, 46));
   if (i == 4) soft(p(t, 1.6, IN), () => sticker(IM.mail, 0, 340, 760, -1, () => line(34, 486, 325, p(t, 2.3, .45), GR), 960));
 }];
-const REELS = { 'five-things': [[HOOK, t => soft(out(t, HOOK), () => label(['5 things nobody tells', 'you about *placements* 💀'], 330, 74))], ...PTS.map(point)] };
+const REELS = { 'five-things': [[HOOK, t => soft(out(t, HOOK), () => label(['5 things nobody tells', 'you about *placements* 💀'], 330, 74))], ...PTS.map(point)],
+  // 6 s: the hook stays, the caption line fades in at 2.5 s
+  'five-caption': [[6, t => { label(['5 things nobody tells', 'you about *placements* 💀'], 330, 74); soft(p(t, 2.5, IN), () => label(['Number 5 hurt the most.', '*Read the caption* 👇'], 590, 60)); }]] };
 function draw(t) {
   t += 1e-4; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.drawImage(bgImg, 0, 0, W, H);
   let a = 0; for (const [d, fn] of REELS[window.REEL]) { if (t < a + d) return fn(t - a); a += d; }

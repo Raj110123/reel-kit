@@ -1,8 +1,8 @@
 # python3 clips.py   background frames, 900 in all. Needs ../fourteen/clips/raw and ../read-caption/clips (their own build scripts make them)
-import os, shutil
+import os, shutil, sys
 from PIL import Image
 from concurrent.futures import ThreadPoolExecutor
-RAW = '../fourteen/clips/raw'; D = 'clips/five-things/bg'; shutil.rmtree(D, ignore_errors=True); os.makedirs(D)
+RAW = '../fourteen/clips/raw'; SHORT = 'caption' in sys.argv; D = f"clips/five-{'caption' if SHORT else 'things'}/bg"; shutil.rmtree(D, ignore_errors=True); os.makedirs(D)
 # the laptop is shown clearly, so only use desk and lap frames 508 to 611: a coding site, no name, GitHub or project titles, and no hand swinging in front
 seq = []
 def add(d, a, b, k):
@@ -13,6 +13,7 @@ add('../read-caption/clips/tips/bg', 1, 120, 165)    # 2
 add('../read-caption/clips/mistakes/bg', 1, 120, 165)  # 3
 add(f'{RAW}/lap', 508, 600, 165)                # 4
 add(f'{RAW}/desk', 545, 611, 165)               # 5
+if SHORT: seq = []; add(f'{RAW}/desk', 508, 611, 180)  # python3 clips.py caption: the 6 s reel
 def f(x):
     n, (d, s) = x; a = int(s); im = Image.open(f'{d}/{a:04d}.jpg').convert('RGB')
     if s - a > .02: im = Image.blend(im, Image.open(f'{d}/{a+1:04d}.jpg').convert('RGB'), s - a)  # slow motion without stutter
