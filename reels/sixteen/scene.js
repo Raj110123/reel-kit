@@ -142,10 +142,8 @@ const REELS = {
     [3, t => { label(['Fill this in 👇'], 400); list(['After|my morning chai', "I will|read 1 question", ], 540, t, .7, 62); label(['From Atomic Habits by James Clear'], 860, 44); }]],
   '15-after-rejection': [
     [2, () => { black(); plain(['“We regret', 'to inform you…”'], 900, 88); }],
-    [2.5, () => { hook('After a rejection', 'Do these 3 things', 'About 3 minutes a day', 270); video(IM.brain, 'Dr. Daniel Amen, on Raj Shamani'); }],
-    [4, t => { label(['Every day'], 400); list(['Morning|say “Today will', '            be a great day”', 'Midday|spot 1 small win', 'Night|ask “What went well?”'], 560, t, .6, 56); }],
-    [2, () => hook("It won't get you hired", 'But it helps you', 'Notice the good too')],
-    [2, () => hook('Then', 'Apply again', 'Send this to a friend ❤️')]],
+    [4, () => { hook('After a rejection', 'Do these 3 things', 'About 3 minutes a day', 270); video(IM.brain, 'Dr. Daniel Amen, on Raj Shamani'); }],
+    [4, t => { label(['Every day'], 400); list(['Morning|say “Today will', '            be a great day”', 'Midday|spot 1 small win', 'Night|ask “What went well?”'], 560, t, .6, 56); }]],
   '16-notebook-not-reels': [
     [2, () => hook('Study break?', "Don't open reels", "Yes, you're on one now 😅")],
     [2.5, () => { hook('Swap the phone for a', 'Pocket notebook', 'That fits anywhere', 270); video(IM.books, 'Idea from Reysu, on YouTube'); }],
