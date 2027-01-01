@@ -51,7 +51,14 @@ const point = ([a, b], i) => [EACH, t => {
 }];
 const REELS = { 'five-things': [[HOOK, t => soft(out(t, HOOK), () => label(['5 things nobody tells', 'you about *placements* 💀'], 330, 74))], ...PTS.map(point)],
   // 6 s: the hook stays, the caption line fades in at 2.5 s
-  'five-caption': [[6, t => { label(['5 things nobody tells', 'you about *placements* 💀'], 330, 74); soft(p(t, 2.5, IN), () => label(['Number 5 hurt the most.', '*Read the caption* 👇'], 590, 60)); }]] };
+  'five-caption': [[6, t => { label(['5 things nobody tells', 'you about *placements* 💀'], 330, 74); soft(p(t, 2.5, IN), () => label(['Number 5 hurt the most.', '*Read the caption* 👇'], 590, 60)); }]],
+  // series part 1, 7 s: the email stays from the first frame to the last, only the text changes
+  'truth-1': [[7, t => {
+    sticker(IM.mail, 0, 530, 640, -1, () => { line(290, 486, 325, p(t, .5, .4), GR); line(470, 855, 401, p(t, 3.3, .45)); }, 1000);
+    soft(1 - p(t, 2.25, OUT), () => label(['*Amazon* sent me', 'this email.'], 330, 74));
+    soft(Math.min(p(t, 2.5, IN), 1 - p(t, 4.75, OUT)), () => label(['The interview call', '*never came* 💀'], 330, 74));
+    soft(p(t, 5, IN), () => label(['*Placement truths*, 1 of 5', 'Follow for part 2 👀'], 330, 74));
+  }]] };
 function draw(t) {
   t += 1e-4; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.drawImage(bgImg, 0, 0, W, H);
   let a = 0; for (const [d, fn] of REELS[window.REEL]) { if (t < a + d) return fn(t - a); a += d; }
