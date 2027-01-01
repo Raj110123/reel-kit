@@ -43,7 +43,7 @@ function under(line, words, i, k) {
 // same places every time: tip at y 330, the evidence under it 0.5 s later
 const tip = (a, proof, fn) => t => { label(a, 330); if (t >= .5) label(proof, 530, 46); if (fn) fn(t); };
 // PTS: the five points, in text.js. Everything fades in over 0.45 s and out in the last 0.25 s, except the first frame and the last
-const HOOK = 3, EACH = 5.4, IN = .45, OUT = .25, out = (t, d) => 1 - p(t, d - OUT, OUT);
+const HOOK = 2.5, EACH = 5.5, IN = .45, OUT = .25, out = (t, d) => 1 - p(t, d - OUT, OUT);
 const point = ([a, b], i) => [EACH, t => {
   const o = i == 4 ? 1 : out(t, EACH);
   soft(Math.min(p(t, 0, IN), o), () => label(a, 330)); soft(Math.min(p(t, .9, IN), o), () => label(b, 530, 46));
