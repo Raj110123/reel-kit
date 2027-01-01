@@ -1,17 +1,23 @@
 // Natural storytelling reel. Plain phone look: real clips, Instagram-style labels, hard cuts, marker lines on real screenshots.
 const W = 1080, H = 1920;
-const cv = document.getElementById('c'), g = cv.getContext('2d');
+const cv = document.getElementById('c'); let g = cv.getContext('2d');
+const layer = Object.assign(document.createElement('canvas'), { width: W, height: H }), lg = layer.getContext('2d');
 const cl = x => Math.min(1, Math.max(0, x)), p = (t, s, d) => cl((t - s) / d);
 let bgImg = null, vidImg = null; const IM = {};
 async function ready() { for (const k of ['mail']) { const i = new Image; i.src = `clips/${k}.png`; await i.decode(); IM[k] = i; } }
 const FONT = z => `600 ${z}px "Inter", "Noto Color Emoji"`;
 
 // one white label per line, like Instagram's own text tool
+// *word* is drawn in red
 function label(lines, y, z = 58) {
-  g.font = FONT(z); g.textAlign = 'center'; g.textBaseline = 'alphabetic'; const lh = z * 1.42, px = z * .42;
-  const ws = lines.map(l => g.measureText(l).width + px * 2);
-  g.fillStyle = '#fff'; lines.forEach((l, i) => { g.beginPath(); g.roundRect(W / 2 - ws[i] / 2, y + i * lh - (i ? 6 : 0), ws[i], lh + (i ? 6 : 0), z * .26); g.fill(); });
-  g.fillStyle = '#111'; lines.forEach((l, i) => g.fillText(l, W / 2, y + i * lh + z * 1.05));
+  g.font = FONT(z); g.textAlign = 'left'; g.textBaseline = 'alphabetic'; const lh = z * 1.42, px = z * .42, tw = lines.map(l => g.measureText(l.replaceAll('*', '')).width);
+  g.fillStyle = '#fff'; lines.forEach((l, i) => { g.beginPath(); g.roundRect(W / 2 - tw[i] / 2 - px, y + i * lh - (i ? 6 : 0), tw[i] + px * 2, lh + (i ? 6 : 0), z * .26); g.fill(); });
+  lines.forEach((l, i) => { let x = W / 2 - tw[i] / 2; l.split('*').forEach((s, k) => { g.fillStyle = k % 2 ? '#E3202B' : '#111'; g.fillText(s, x, y + i * lh + z * 1.05); x += g.measureText(s).width; }); });
+}
+// draw fn softly: k 0 to 1 fades it in while it rises a little
+function soft(k, fn) {
+  if (k <= 0) return; if (k >= 1) return fn(); const o = g, e = 1 - (1 - k) ** 3; g = lg; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); fn(); g = o;
+  g.globalAlpha = e; g.drawImage(layer, 0, (1 - e) * 26); g.globalAlpha = 1;
 }
 const Q = 1080 / 921; // screenshot units -> output
 // wobbly loop drawn by finger
@@ -36,9 +42,14 @@ function under(line, words, i, k) {
 }
 // same places every time: tip at y 330, the evidence under it 0.5 s later
 const tip = (a, proof, fn) => t => { label(a, 330); if (t >= .5) label(proof, 530, 46); if (fn) fn(t); };
-// PTS: the five points, in text.js
-const mail = t => { if (t >= .9) sticker(IM.mail, 0, 340, 760, -1, () => line(34, 486, 325, p(t, 1.4, .35), GR), 960); };
-const REELS = { 'five-things': [[2.5, () => label(['5 things nobody tells', 'you about placements 💀'], 330, 74)], ...PTS.map(([a, b], i) => [3.5, tip(a, b, i == 4 && mail)])] };
+// PTS: the five points, in text.js. Everything fades in over 0.45 s and out in the last 0.25 s, except the first frame and the last
+const HOOK = 2.5, EACH = 4.5, IN = .45, OUT = .25, out = (t, d) => 1 - p(t, d - OUT, OUT);
+const point = ([a, b], i) => [EACH, t => {
+  const o = i == 4 ? 1 : out(t, EACH);
+  soft(Math.min(p(t, 0, IN), o), () => label(a, 330)); soft(Math.min(p(t, .9, IN), o), () => label(b, 530, 46));
+  if (i == 4) soft(p(t, 1.6, IN), () => sticker(IM.mail, 0, 340, 760, -1, () => line(34, 486, 325, p(t, 2.3, .45), GR), 960));
+}];
+const REELS = { 'five-things': [[HOOK, t => soft(out(t, HOOK), () => label(['5 things nobody tells', 'you about *placements* 💀'], 330, 74))], ...PTS.map(point)] };
 function draw(t) {
   t += 1e-4; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.drawImage(bgImg, 0, 0, W, H);
   let a = 0; for (const [d, fn] of REELS[window.REEL]) { if (t < a + d) return fn(t - a); a += d; }
