@@ -39,7 +39,7 @@ R = { # background shots; seconds match scene.js
   '12-focus-target': K(2,1) + D(1.1,2) + N(0,2) + P(1,2) + L(9.45,3.5),
   '13-thirty-days': L(9.5,2) + D(2.2,2.5) + P(0,2.5) + C(2.5) + ty(2,3),
   '14-habit-stack': ty(2,0) + L(10.1,2) + P(0,2.5) + K(2,3) + D(9.5,3),
-  '15-after-rejection': D(1.6,2) + [('lap',8.5,10.6,120)] + N(0,4),
+  '15-after-rejection': D(1.6,2) + [('lap',8.5,10.6,120), ('note',1.25,2.4,150)],
   '16-notebook-not-reels': K(2,2) + D(10.2,2.5) + P(2,2) + N(1,2.5) + ty(2,3)}
 for r, segs in R.items():
     os.makedirs(f'clips/{r}/bg'); n = 0
