@@ -38,7 +38,7 @@ function under(line, words, i, k) {
 const tip = (a, proof, fn) => t => { label(a, 330); if (t >= .5) label(proof, 530, 46); if (fn) fn(t); };
 // PTS: the five points, in text.js
 const mail = t => { if (t >= .9) sticker(IM.mail, 0, 340, 760, -1, () => line(34, 486, 325, p(t, 1.4, .35), GR), 960); };
-const REELS = { 'five-things': [[2, () => label(['5 things nobody tells', 'you about placements 💀'], 330, 74)], ...PTS.map(([a, b], i) => [3, tip(a, b, i == 4 && mail)])] };
+const REELS = { 'five-things': [[2.5, () => label(['5 things nobody tells', 'you about placements 💀'], 330, 74)], ...PTS.map(([a, b], i) => [3.5, tip(a, b, i == 4 && mail)])] };
 function draw(t) {
   t += 1e-4; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.drawImage(bgImg, 0, 0, W, H);
   let a = 0; for (const [d, fn] of REELS[window.REEL]) { if (t < a + d) return fn(t - a); a += d; }

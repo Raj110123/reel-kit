@@ -1,4 +1,4 @@
-# python3 clips.py   background frames, 510 in all. Needs ../fourteen/clips/raw and ../read-caption/clips (their own build scripts make them)
+# python3 clips.py   background frames, 600 in all. Needs ../fourteen/clips/raw and ../read-caption/clips (their own build scripts make them)
 import os, shutil
 from PIL import Image, ImageDraw, ImageFilter
 from concurrent.futures import ThreadPoolExecutor
@@ -9,11 +9,11 @@ MT = mask([(72,548),(545,690),(524,972),(52,952)])   # laptop screen in the whol
 ML = mask([(118,274),(722,452),(708,808),(82,777)])  # the same in the closer crop
 seq = []
 def add(d, a, b, k, m=None): seq.extend((f'{d}/{int(a+(b-a)*i/k):04d}.jpg', m) for i in range(k))
-add(f'{RAW}/type', 1, 192, 150, MT)             # hook + point 1
-add(f'{RAW}/desk', 510, 600, 90, MT)            # 2
-add('../read-caption/clips/mistakes/bg', 1, 91, 90)  # 3
-add(f'{RAW}/lap', 10, 100, 90, ML)              # 4
-add(f'{RAW}/type', 78, 192, 90, MT)             # 5, loops into the start
+add(f'{RAW}/type', 1, 150, 180, MT)             # hook + point 1
+add(f'{RAW}/desk', 510, 580, 105, MT)            # 2
+add('../read-caption/clips/mistakes/bg', 1, 81, 105)  # 3
+add(f'{RAW}/lap', 10, 80, 105, ML)              # 4
+add(f'{RAW}/type', 110, 192, 105, MT)             # 5, loops into the start
 def f(x):
     n, (s, m) = x; im = Image.open(s).convert('RGB')
     if m: im.paste(im.filter(ImageFilter.GaussianBlur(22)), (0, 0), m)
