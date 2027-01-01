@@ -1,5 +1,5 @@
 #!/bin/bash
-# bash build.sh v3   25 s. Run clips.py first
+# bash build.sh v4   25 s. Run clips.py first
 cd "$(dirname "$0")"; export REEL=five-things; mkdir -p parts; B=(0 188 375 563 750)
 for i in 0 1 2 3; do node render.js ${B[i]} ${B[i+1]} parts/$i.mp4 & done; wait
 printf "file '%s.mp4'\n" 0 1 2 3 > parts/l.txt
