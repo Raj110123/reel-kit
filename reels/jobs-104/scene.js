@@ -37,12 +37,16 @@ function under(line, words, i, k) {
 }
 // same places every time: tip at y 330, the evidence under it 0.5 s later
 const tip = (a, proof, fn) => t => { label(a, 330); if (t >= .5) label(proof, 530, 46); if (fn) fn(t); };
-// 4 s, everything from the first frame, so it loops
-const REELS = { 'jobs-104': [[4, () => {
+// everything from the first frame, so both loop
+const page = end => () => {
   label(['*104* job applications', 'in *3 hours* with Claude 🤯'], 330, 74);
   sticker(IM.apps, 0, 563, 615, -1, () => line(32, 604, 78, 1, GR), 880);
-  label(['*Comment "CLAUDE"*', "I'll send the prompt 👇"], 1215, 66);
-}]] };
+  label(end, 1215, 66);
+};
+const REELS = {
+  'jobs-104': [[4, page(['*Comment "CLAUDE"*', "I'll send the prompt 👇"])]],
+  'jobs-caption': [[6, page(['*Read the caption*', 'for the prompt 👇'])]],
+};
 function draw(t) {
   t += 1e-4; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.drawImage(bgImg, 0, 0, W, H);
   let a = 0; for (const [d, fn] of REELS[window.REEL]) { if (t < a + d) return fn(t - a); a += d; }
