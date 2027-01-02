@@ -14,6 +14,11 @@ function label(lines, y, z = 58) {
   g.fillStyle = '#fff'; lines.forEach((l, i) => { g.beginPath(); g.roundRect(W / 2 - tw[i] / 2 - px, y + i * lh - (i ? 6 : 0), tw[i] + px * 2, lh + (i ? 6 : 0), z * .26); g.fill(); });
   lines.forEach((l, i) => { let x = W / 2 - tw[i] / 2; l.split('*').forEach((s, k) => { g.fillStyle = k % 2 ? '#E3202B' : '#111'; g.fillText(s, x, y + i * lh + z * 1.05); x += g.measureText(s).width; }); });
 }
+// draw fn softly: k 0 to 1 fades it in while it rises a little
+function soft(k, fn) {
+  if (k <= 0) return; if (k >= 1) return fn(); const o = g, e = 1 - (1 - k) ** 3; g = lg; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); fn(); g = o;
+  g.globalAlpha = e; g.drawImage(layer, 0, (1 - e) * 26); g.globalAlpha = 1;
+}
 const Q = 1080 / 921; // screenshot units -> output
 // wobbly loop drawn by finger
 function loop(cx, cy, rx, ry, k, seed = 0, col = '#FF3B30') {
@@ -46,6 +51,13 @@ const page = end => () => {
 const REELS = {
   'jobs-104': [[4, page(['*Comment "CLAUDE"*', "I'll send the prompt 👇"])]],
   'jobs-caption': [[6, page(['*Read the caption*', 'for the prompt 👇'])]],
+  // Day 27, 6 s: the day stays on top, the 104 list from 1.5 to 3.8 s, then what else got done
+  'day-27': [[6, t => {
+    label(['*Day 27* of trying', 'to get an MNC offer'], 330, 74);
+    soft(Math.min(p(t, 1.5, .4), 1 - p(t, 3.55, .25)), () => { label(['Applied to *104 jobs* today 🤯'], 600, 58); sticker(IM.apps, 0, 563, 730, -1, () => line(32, 604, 78, p(t, 2.1, .4), GR), 880); });
+    soft(p(t, 3.8, .4), () => label(['Finished my *AI project* ✅'], 600, 58));
+    soft(p(t, 4.3, .4), () => label(['Solved some *graph* questions ✅'], 715, 58));
+  }]],
 };
 function draw(t) {
   t += 1e-4; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.drawImage(bgImg, 0, 0, W, H);
