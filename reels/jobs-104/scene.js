@@ -51,12 +51,12 @@ const page = end => () => {
 const REELS = {
   'jobs-104': [[4, page(['*Comment "CLAUDE"*', "I'll send the prompt 👇"])]],
   'jobs-caption': [[6, page(['*Read the caption*', 'for the prompt 👇'])]],
-  // Day 27, 6 s: the day stays on top, the 104 list from 1.5 to 3.8 s, then what else got done
-  'day-27': [[6, t => {
+  // Day 27, 7.5 s: the day stays on top, the 104 list from 1.5 to 4.8 s, then what else got done
+  'day-27': [[7.5, t => {
     label(['*Day 27* of trying', 'to get an MNC offer'], 330, 74);
-    soft(Math.min(p(t, 1.5, .4), 1 - p(t, 3.55, .25)), () => { label(['Applied to *104 jobs* today 🤯'], 600, 58); sticker(IM.apps, 0, 563, 730, -1, () => line(32, 604, 78, p(t, 2.1, .4), GR), 880); });
-    soft(p(t, 3.8, .4), () => label(['Finished my *AI project* ✅'], 600, 58));
-    soft(p(t, 4.3, .4), () => label(['Solved some *graph* questions ✅'], 715, 58));
+    soft(Math.min(p(t, 1.5, .4), 1 - p(t, 4.55, .25)), () => { label(['Applied to *104 jobs* today 🤯'], 600, 58); sticker(IM.apps, 0, 563, 730, -1, () => line(32, 604, 78, p(t, 2.1, .4), GR), 880); });
+    soft(p(t, 4.8, .4), () => label(['Finished my *AI project* ✅'], 600, 58));
+    soft(p(t, 5.3, .4), () => label(['Solved some *graph* questions ✅'], 715, 58));
   }]],
 };
 function draw(t) {
